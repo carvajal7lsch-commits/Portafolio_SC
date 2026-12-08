@@ -24,7 +24,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=2.6">
+    <link rel="stylesheet" href="css/styles.css?v=2.7">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -204,34 +204,31 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="experience-section section-padding">
+        <section id="experience" class="experience-section">
             <div class="container">
-                <h2 class="section-title" data-i18n="exp_title"><span class="highlight">Experiencia</span></h2>
-                <div class="exp-timeline">
-                    <article class="exp-card exp-card--current">
-                        <div class="exp-meta">
-                            <span class="exp-date" data-i18n="exp1_date">Dic 2026 — Actualidad</span>
-                            <span class="exp-badge" data-i18n="exp_badge_current">Actual</span>
+                <h2 class="section-title" data-i18n="exp_title">Mi <span class="highlight">Experiencia</span></h2>
+                <ol class="exp-list">
+                    <li class="exp-row">
+                        <p class="exp-date" data-i18n="exp1_date">Dic 2026 — hoy</p>
+                        <div class="exp-body">
+                            <h3><span data-i18n="exp1_role">Practicante de Desarrollo de Software</span>
+                                <span class="exp-at" data-i18n="exp_at">en</span>
+                                <span class="exp-company">Tata Consultancy Services</span></h3>
+                            <p data-i18n="exp1_desc">Etapa productiva del Tecnólogo en Análisis y Desarrollo de
+                                Software del SENA.</p>
                         </div>
-                        <h3 data-i18n="exp1_role">Practicante de Desarrollo de Software</h3>
-                        <h4 class="exp-company">Tata Consultancy Services (TCS)</h4>
-                        <p data-i18n="exp1_desc">Etapa productiva del Tecnólogo en Análisis y Desarrollo de Software
-                            (SENA) en una de las consultoras de TI más grandes del mundo.</p>
-                    </article>
-                    <article class="exp-card">
-                        <div class="exp-meta">
-                            <span class="exp-date" data-i18n="exp2_date">2024 — Actualidad</span>
+                    </li>
+                    <li class="exp-row">
+                        <p class="exp-date" data-i18n="exp2_date">2024 — hoy</p>
+                        <div class="exp-body">
+                            <h3><span data-i18n="exp2_role">Desarrollador Full Stack</span>
+                                <span class="exp-at" data-i18n="exp_at">en</span>
+                                <span class="exp-company" data-i18n="exp2_company">proyectos propios y académicos</span></h3>
+                            <p data-i18n="exp2_desc">Del análisis al despliegue: arquitectura MVC, bases de datos MySQL
+                                y un VPS propio con Docker y Dokploy. Pedidos LYD está en producción con usuarios reales.</p>
                         </div>
-                        <h3 data-i18n="exp2_role">Desarrollador Full Stack</h3>
-                        <h4 class="exp-company" data-i18n="exp2_company">Proyectos independientes y académicos</h4>
-                        <p data-i18n="exp2_desc">Ciclo completo de desarrollo: análisis de requerimientos, arquitectura
-                            MVC, modelado de bases de datos MySQL y despliegue en un VPS propio con Docker, Dokploy y
-                            Traefik. Pedidos LYD está en producción con usuarios reales.</p>
-                        <div class="project-tags">
-                            <span>PHP</span><span>JavaScript</span><span>MySQL</span><span>Docker</span><span>Linux / VPS</span>
-                        </div>
-                    </article>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -579,19 +576,21 @@
 
                     <div class="contact-form-card">
                         <form id="contact-form" class="contact-form">
-                            <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-group">
                                 <label for="name" data-i18n="contact_form_name">Nombre</label>
                                 <input type="text" id="name" name="name" required placeholder="Tu nombre"
                                     data-i18n-placeholder="contact_form_name_placeholder">
                             </div>
-                            <div class="form-group">
+                                <div class="form-group">
                                 <label for="email" data-i18n="contact_form_email">Correo Electrónico</label>
                                 <input type="email" id="email" name="email" required placeholder="tu@correo.com"
                                     data-i18n-placeholder="contact_form_email_placeholder">
                             </div>
+                            </div>
                             <div class="form-group">
                                 <label for="message" data-i18n="contact_form_message">Mensaje</label>
-                                <textarea id="message" name="message" rows="4" required
+                                <textarea id="message" name="message" rows="3" required
                                     placeholder="¿En qué puedo ayudarte?"
                                     data-i18n-placeholder="contact_form_message_placeholder"></textarea>
                             </div>
@@ -674,8 +673,8 @@
                 <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
             </div>
 
-            <script src="js/translations.js?v=2.5"></script>
-            <script src="js/main.js?v=2.5"></script>
+            <script src="js/translations.js?v=2.6"></script>
+            <script src="js/main.js?v=2.6"></script>
             <script src="js/kinetic-grid.js"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

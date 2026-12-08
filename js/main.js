@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animatedElements = document.querySelectorAll('.about-card, .exp-card, .skill-category, .project-card, .section-title');
+    const animatedElements = document.querySelectorAll('.about-card, .skill-category, .project-card, .section-title');
     animatedElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';

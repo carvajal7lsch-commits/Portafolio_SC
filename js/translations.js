@@ -30,15 +30,15 @@ const translations = {
         about_card4_desc: "Me enfoco en lo que el cliente o usuario necesita, adaptando mis desarrollos para ser lo más similar a sus requerimientos exactos.",
 
         // Experience Section
-        exp_title: "<span class=\"highlight\">Experiencia</span>",
-        exp_badge_current: "Actual",
-        exp1_date: "Dic 2026 — Actualidad",
+        exp_title: "Mi <span class=\"highlight\">Experiencia</span>",
+        exp_at: "en",
+        exp1_date: "Dic 2026 — hoy",
         exp1_role: "Practicante de Desarrollo de Software",
-        exp1_desc: "Etapa productiva del Tecnólogo en Análisis y Desarrollo de Software (SENA) en una de las consultoras de TI más grandes del mundo.",
-        exp2_date: "2024 — Actualidad",
+        exp1_desc: "Etapa productiva del Tecnólogo en Análisis y Desarrollo de Software del SENA.",
+        exp2_date: "2024 — hoy",
         exp2_role: "Desarrollador Full Stack",
-        exp2_company: "Proyectos independientes y académicos",
-        exp2_desc: "Ciclo completo de desarrollo: análisis de requerimientos, arquitectura MVC, modelado de bases de datos MySQL y despliegue en un VPS propio con Docker, Dokploy y Traefik. Pedidos LYD está en producción con usuarios reales.",
+        exp2_company: "proyectos propios y académicos",
+        exp2_desc: "Del análisis al despliegue: arquitectura MVC, bases de datos MySQL y un VPS propio con Docker y Dokploy. Pedidos LYD está en producción con usuarios reales.",
 
         // Skills Section
         skills_title: "Stack & <span class=\"highlight\">Habilidades</span>",
@@ -160,15 +160,15 @@ const translations = {
         about_card4_desc: "I focus on what the client or user needs, adapting my developments to match their exact requirements.",
 
         // Experience Section
-        exp_title: "<span class=\"highlight\">Experience</span>",
-        exp_badge_current: "Current",
-        exp1_date: "Dec 2026 — Present",
+        exp_title: "My <span class=\"highlight\">Experience</span>",
+        exp_at: "at",
+        exp1_date: "Dec 2026 — now",
         exp1_role: "Software Development Intern",
-        exp1_desc: "Apprenticeship stage of the Software Analysis and Development technology program (SENA) at one of the world's largest IT consulting firms.",
-        exp2_date: "2024 — Present",
+        exp1_desc: "Apprenticeship stage of the Software Analysis and Development technology program at SENA.",
+        exp2_date: "2024 — now",
         exp2_role: "Full Stack Developer",
-        exp2_company: "Freelance & academic projects",
-        exp2_desc: "Full development lifecycle: requirements analysis, MVC architecture, MySQL database modeling and deployment on my own VPS with Docker, Dokploy and Traefik. Pedidos LYD runs in production with real users.",
+        exp2_company: "personal and academic projects",
+        exp2_desc: "From analysis to deployment: MVC architecture, MySQL databases and my own VPS running Docker and Dokploy. Pedidos LYD runs in production with real users.",
 
         // Skills Section
         skills_title: "Stack & <span class=\"highlight\">Skills</span>",

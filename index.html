@@ -4,14 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSC | Portafolio</title>
+    <title>Juan Sebastián Carvajal | Desarrollador de Software</title>
+    <meta name="description" content="Portafolio de Juan Sebastián Carvajal: desarrollador de software (PHP, JavaScript, MySQL, Docker), Tecnólogo ADSO del SENA y practicante en Tata Consultancy Services.">
+    <meta name="author" content="Juan Sebastián Carvajal Home">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/svg+xml" href="img/jsc-logo.svg">
+    <link rel="canonical" href="https://portafolio.secarvajal.com/">
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:url" content="https://portafolio.secarvajal.com/">
+    <meta property="og:title" content="Juan Sebastián Carvajal | Desarrollador de Software">
+    <meta property="og:description" content="PHP · JavaScript · MySQL · Docker. Tecnólogo ADSO (SENA) y practicante en TCS. Mira mis proyectos.">
+    <meta property="og:image" content="https://portafolio.secarvajal.com/img/foto_CV.png">
+    <meta name="twitter:card" content="summary">
     <!-- Google Fonts: Inter and Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=2.5">
+    <link rel="stylesheet" href="css/styles.css?v=2.7">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -38,6 +51,7 @@
                 <ul class="nav-list">
                     <li><a href="#hero" class="nav-link" data-i18n="nav_home">Inicio</a></li>
                     <li><a href="#about" class="nav-link" data-i18n="nav_about">Sobre Mí</a></li>
+                    <li><a href="#experience" class="nav-link" data-i18n="nav_experience">Experiencia</a></li>
                     <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Habilidades</a></li>
                     <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Proyectos</a></li>
                     <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contacto</a></li>
@@ -67,10 +81,9 @@
                     <h1 class="hero-title" data-i18n="hero_title">Desarrollador de <br> <span
                             class="highlight">Software</span></h1>
                     <p class="hero-description" data-i18n="hero_desc">
-                        Estudiante de Análisis y Desarrollo de Software en el SENA. Me apasiona entregar productos de
-                        calidad,
-                        enfocados en una sólida arquitectura, escalabilidad e innovación, siempre adaptándome a las
-                        necesidades del usuario.
+                        Tecnólogo en formación en Análisis y Desarrollo de Software (SENA) y practicante en
+                        Tata Consultancy Services. Me apasiona entregar productos de calidad, enfocados en una sólida
+                        arquitectura, escalabilidad e innovación, siempre adaptándome a las necesidades del usuario.
                     </p>
                     <div class="hero-actions">
                         <a href="cv_sebastian.html" class="btn btn-primary" id="download-cv" data-i18n="btn_view_cv">Ver
@@ -190,6 +203,35 @@
             </div>
         </section>
 
+        <!-- Experience Section -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="exp_title">Mi <span class="highlight">Experiencia</span></h2>
+                <ol class="exp-list">
+                    <li class="exp-row">
+                        <p class="exp-date" data-i18n="exp1_date">Nov 2026 — hoy</p>
+                        <div class="exp-body">
+                            <h3><span data-i18n="exp1_role">Practicante de Desarrollo de Software</span>
+                                <span class="exp-at" data-i18n="exp_at">en</span>
+                                <span class="exp-company">Tata Consultancy Services</span></h3>
+                            <p data-i18n="exp1_desc">Etapa productiva del Tecnólogo en Análisis y Desarrollo de
+                                Software del SENA.</p>
+                        </div>
+                    </li>
+                    <li class="exp-row">
+                        <p class="exp-date" data-i18n="exp2_date">2024 — hoy</p>
+                        <div class="exp-body">
+                            <h3><span data-i18n="exp2_role">Desarrollador Full Stack</span>
+                                <span class="exp-at" data-i18n="exp_at">en</span>
+                                <span class="exp-company" data-i18n="exp2_company">proyectos propios y académicos</span></h3>
+                            <p data-i18n="exp2_desc">Del análisis al despliegue: arquitectura MVC, bases de datos MySQL
+                                y un VPS propio con Docker y Dokploy. Pedidos LYD está en producción con usuarios reales.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
         <!-- Skills Section -->
         <section id="skills" class="skills-section section-padding">
             <div class="container">
@@ -280,14 +322,6 @@
                                             d="M13 10V3L4 14h7v7l9-11h-7z" />
                                     </svg><span data-i18n="skill_ai">IAs Dev</span></div>
                             </div>
-                            <div class="swiper-slide">
-                                <div class="skill-card-vertical"><svg
-                                        style="width:3rem; height:3rem; color: var(--accent-color)" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                                    </svg><span data-i18n="skill_english">Inglés A1</span></div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -343,11 +377,11 @@
                     <div class="project-card" data-category="fullstack">
                         <div class="mockup-showcase">
                             <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/zooki-tablet.png"
+                                <div class="device-screen"><img src="img/proyectos/zooki-laptop.png"
                                         alt="Zooki Laptop View"></div>
                             </div>
                             <div class="mockup-device mockup-tablet">
-                                <div class="device-screen"><img src="img/proyectos/zooki-laptop.png"
+                                <div class="device-screen"><img src="img/proyectos/zooki-tablet.png"
                                         alt="Zooki Tablet View"></div>
                             </div>
                             <div class="mockup-device mockup-phone">
@@ -394,14 +428,14 @@
                             <p data-i18n="project3_desc">Sistema de encuestas offline diseñado para la recolección de
                                 datos en campo sin necesidad de conexión activa a internet.</p>
                             <div class="project-links" style="margin-top: auto;">
-                                <a href="https://encuestas.secarvajal.com" target="_blank" class="btn btn-primary"
+                                <a href="https://github.com/carvajal7lsch-commits/encuestas" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
                                     style="padding: 8px 16px; font-size: 0.9rem;">
                                     <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
                                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                                     </svg>
-                                    <span data-i18n="btn_view_project">Ver Proyecto</span>
+                                    <span data-i18n="btn_view_code">Ver código</span>
                                 </a>
                             </div>
                         </div>
@@ -465,31 +499,18 @@
                             <p data-i18n="project5_desc">Plataforma de gestión académica para el registro y consulta de
                                 juicios evaluativos de aprendices en el SENA.</p>
                             <div class="project-links" style="margin-top: auto;">
-                                <a href="https://juiciosena.secarvajal.com/" target="_blank" class="btn btn-primary"
+                                <a href="https://github.com/carvajal7lsch-commits/juicios-evaluativos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
                                     style="padding: 8px 16px; font-size: 0.9rem;">
                                     <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
                                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                                     </svg>
-                                    <span data-i18n="btn_view_project">Ver Proyecto</span>
+                                    <span data-i18n="btn_view_code">Ver código</span>
                                 </a>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Botón Ver Todos -->
-                <div style="text-align: center; margin-top: 50px;">
-                    <button id="btn-view-all-projects" class="btn btn-secondary"
-                        style="padding: 12px 30px; font-size: 1.1rem;">
-                        <svg style="width:20px; height:20px; display:inline-block; vertical-align:text-bottom; margin-right:8px;"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                        </svg>
-                        <span data-i18n="btn_view_all_projects">Ver todos los proyectos</span>
-                    </button>
                 </div>
             </div>
         </section>
@@ -555,24 +576,27 @@
 
                     <div class="contact-form-card">
                         <form id="contact-form" class="contact-form">
-                            <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-group">
                                 <label for="name" data-i18n="contact_form_name">Nombre</label>
                                 <input type="text" id="name" name="name" required placeholder="Tu nombre"
                                     data-i18n-placeholder="contact_form_name_placeholder">
                             </div>
-                            <div class="form-group">
+                                <div class="form-group">
                                 <label for="email" data-i18n="contact_form_email">Correo Electrónico</label>
                                 <input type="email" id="email" name="email" required placeholder="tu@correo.com"
                                     data-i18n-placeholder="contact_form_email_placeholder">
                             </div>
+                            </div>
                             <div class="form-group">
                                 <label for="message" data-i18n="contact_form_message">Mensaje</label>
-                                <textarea id="message" name="message" rows="4" required
+                                <textarea id="message" name="message" rows="3" required
                                     placeholder="¿En qué puedo ayudarte?"
                                     data-i18n-placeholder="contact_form_message_placeholder"></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary btn-block"
                                 data-i18n="contact_form_submit">Enviar Mensaje</button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>
@@ -595,6 +619,7 @@
                             <ul>
                                 <li><a href="#hero" data-i18n="nav_home">Inicio</a></li>
                                 <li><a href="#about" data-i18n="nav_about">Sobre Mí</a></li>
+                                <li><a href="#experience" data-i18n="nav_experience">Experiencia</a></li>
                                 <li><a href="#skills" data-i18n="nav_skills">Habilidades</a></li>
                                 <li><a href="#projects" data-i18n="nav_projects">Proyectos</a></li>
                                 <li><a href="cv_sebastian.html" data-i18n="nav_cv">Mi CV</a></li>
@@ -648,22 +673,8 @@
                 <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
             </div>
 
-            <!-- All Projects Modal -->
-            <div id="all-projects-modal" class="all-projects-modal">
-                <div class="all-projects-header">
-                    <h2 class="section-title" data-i18n="modal_projects_title">Todos los <span
-                            class="highlight">Proyectos</span></h2>
-                    <span class="all-projects-close" id="all-projects-close">&times;</span>
-                </div>
-                <div class="container" style="padding-top: 120px; padding-bottom: 80px;">
-                    <div class="projects-grid" id="all-projects-grid">
-                        <!-- JS insertará aquí los proyectos -->
-                    </div>
-                </div>
-            </div>
-
-            <script src="js/translations.js?v=2.4"></script>
-            <script src="js/main.js?v=2.4"></script>
+            <script src="js/translations.js?v=2.6"></script>
+            <script src="js/main.js?v=2.6"></script>
             <script src="js/kinetic-grid.js"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -713,53 +724,6 @@
                         skillSwiper2.addEventListener('mouseenter', () => swiper2.autoplay.stop());
                         skillSwiper2.addEventListener('mouseleave', () => swiper2.autoplay.start());
                     }
-                }
-
-                // Lógica Modal "Ver Todos los Proyectos"
-                const btnViewAll = document.getElementById('btn-view-all-projects');
-                const allProjectsModal = document.getElementById('all-projects-modal');
-                const allProjectsClose = document.getElementById('all-projects-close');
-                const allProjectsGrid = document.getElementById('all-projects-grid');
-                const mainProjectsGrid = document.getElementById('main-projects-grid');
-
-                if (btnViewAll && allProjectsModal && allProjectsClose) {
-                    btnViewAll.addEventListener('click', () => {
-                        // Limpiar grid modal
-                        allProjectsGrid.innerHTML = '';
-
-                        // Clonar todas las tarjetas
-                        const cards = mainProjectsGrid.querySelectorAll('.project-card');
-                        cards.forEach(card => {
-                            let clone = card.cloneNode(true);
-                            clone.style.animation = 'none'; // resetear animaciones previas
-                            clone.style.opacity = '1';
-                            clone.style.transform = 'none';
-                            clone.style.display = 'flex'; // Forzar visibilidad por si estaba oculta (>4)
-                            allProjectsGrid.appendChild(clone);
-                        });
-
-                        // Re-vincular eventos del Lightbox a las imágenes clonadas
-                        const clonedImages = allProjectsGrid.querySelectorAll('.device-screen img');
-                        const mainModal = document.getElementById('lightbox-modal');
-                        const mainModalImg = document.getElementById('lightbox-img');
-                        clonedImages.forEach(img => {
-                            img.addEventListener('click', function (e) {
-                                e.stopPropagation();
-                                if (mainModal && mainModalImg) {
-                                    mainModal.classList.add('active');
-                                    mainModalImg.src = this.src;
-                                }
-                            });
-                        });
-
-                        allProjectsModal.classList.add('active');
-                        document.body.style.overflow = 'hidden'; // Prevenir scroll de fondo
-                    });
-
-                    allProjectsClose.addEventListener('click', () => {
-                        allProjectsModal.classList.remove('active');
-                        document.body.style.overflow = 'auto'; // Restaurar scroll
-                    });
                 }
 
                 // Inicializar Kinetic Grid Background (Estilo Framer)

@@ -1041,19 +1041,27 @@ h1, h2, h3, h4 {
 
 /* =========================================
    CONTACTO
-=======================================/* =========================================
-   CONTACTO
- ========================================= */
+========================================= */
+.contact-section.section-padding {
+    padding: 72px 0;
+}
+
+.contact-section .section-title {
+    margin-bottom: 2rem;
+}
+
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 @media (min-width: 900px) {
     .contact-grid {
-        grid-template-columns: 1fr 1.2fr;
-        gap: 50px;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 24px;
     }
 }
 
@@ -1061,14 +1069,14 @@ h1, h2, h3, h4 {
     background: linear-gradient(145deg, rgba(25, 25, 30, 0.5) 0%, rgba(15, 15, 20, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 20px;
-    padding: 40px;
+    padding: 32px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
 
 .contact-info-card h3 {
-    font-size: 1.8rem;
-    margin-bottom: 15px;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
     color: #ffffff;
 }
 
@@ -1076,13 +1084,13 @@ h1, h2, h3, h4 {
     color: var(--text-secondary);
     font-size: 1rem;
     line-height: 1.6;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .contact-details {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 18px;
 }
 
 .contact-item {
@@ -1092,9 +1100,9 @@ h1, h2, h3, h4 {
 }
 
 .contact-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: rgba(59, 130, 246, 0.1);
     color: var(--accent-color);
     display: flex;
@@ -1104,8 +1112,8 @@ h1, h2, h3, h4 {
 }
 
 .contact-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
 .contact-text {
@@ -1137,19 +1145,33 @@ h1, h2, h3, h4 {
     background: linear-gradient(145deg, rgba(25, 25, 30, 0.5) 0%, rgba(15, 15, 20, 0.7) 100%);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 20px;
-    padding: 40px;
+    padding: 32px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
 }
 
 .form-group {
-    margin-bottom: 25px;
+    margin-bottom: 18px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 96px;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: var(--text-secondary);
     font-size: 0.9rem;
     font-weight: 500;
@@ -1158,7 +1180,7 @@ h1, h2, h3, h4 {
 .form-group input, 
 .form-group textarea {
     width: 100%;
-    padding: 14px 18px;
+    padding: 11px 14px;
     background-color: rgba(5, 5, 5, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
@@ -1653,61 +1675,107 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================
-   ALL PROJECTS MODAL
+   EXPERIENCIA (lista sobria)
 ========================================= */
-.all-projects-modal {
-    display: none;
-    position: fixed;
-    z-index: 9998;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg-color);
-    overflow-y: auto;
-    animation: fadeIn 0.3s ease;
+.experience-section {
+    padding: 40px 0 100px;
 }
 
-.all-projects-modal.active {
-    display: block;
+.exp-list {
+    list-style: none;
+    max-width: 780px;
+    margin: 0 auto;
 }
 
-.all-projects-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px 40px;
-    background: rgba(5, 5, 5, 0.9);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 9999;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.exp-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.all-projects-header .section-title {
-    margin: 0;
-    font-size: 1.8rem;
+.exp-row:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.all-projects-close {
-    color: #f1f1f1;
-    font-size: 40px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: color 0.3s;
+.exp-date {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 4px;
 }
 
-.all-projects-close:hover {
+.exp-body h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.exp-at {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.exp-company {
     color: var(--accent-color);
 }
 
-/* Ocultar proyectos despues del 6to en la grid principal */
-.main-projects-grid .project-card:nth-child(n+7) {
-    display: none !important;
+@media (min-width: 601px) {
+    .exp-company { white-space: nowrap; }
+}
+
+.exp-body p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 60ch;
+}
+
+@media (max-width: 600px) {
+    .experience-section { padding: 20px 0 60px; }
+    .exp-row { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .exp-date { padding-top: 0; font-size: 0.85rem; }
+    .exp-body h3 { font-size: 1.15rem; }
+}
+
+/* =========================================
+   CUADRÍCULA ESTÁTICA DE FONDO (fuera del hero)
+   Misma medida (60px) que la cuadrícula animada del hero.
+========================================= */
+main > section:not(.hero-section) {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    background-attachment: fixed;
+}
+
+/* =========================================
+   ESTADO DEL FORMULARIO DE CONTACTO
+========================================= */
+.form-status {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.form-status.is-visible { display: block; }
+
+.form-status.success {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.form-status.error {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.3);
 }
 
 /* =========================================

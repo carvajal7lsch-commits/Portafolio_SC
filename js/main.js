@@ -213,6 +213,13 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             
             const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const formStatus = document.getElementById('form-status');
+            const showStatus = (key, type) => {
+                if (!formStatus) return;
+                formStatus.textContent = translations[currentLang][key];
+                formStatus.className = 'form-status is-visible ' + type;
+            };
+            if (formStatus) formStatus.className = 'form-status';
             submitBtn.disabled = true;
             submitBtn.textContent = translations[currentLang].contact_form_sending;
             
@@ -228,15 +235,15 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(response => response.json())
             .then(data => {
                 if (data.success === "true" || data.success === true) {
-                    alert(translations[currentLang].contact_form_success);
+                    showStatus('contact_form_success', 'success');
                     contactForm.reset();
                 } else {
-                    alert(translations[currentLang].contact_form_error);
+                    showStatus('contact_form_error', 'error');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert(translations[currentLang].contact_form_failed);
+                showStatus('contact_form_failed', 'error');
             })
             .finally(() => {
                 submitBtn.disabled = false;

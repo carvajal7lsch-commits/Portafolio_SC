@@ -65,6 +65,10 @@ const translations = {
 
         // Contact Section
         contact_title: "Trabajemos <span class=\"highlight\">Juntos</span>",
+        contact_lead: "¿Tienes un proyecto o una vacante? Escríbeme por donde te quede más fácil.",
+        contact_channel_email: "Correo",
+        contact_to: "Para",
+        compose_title: "nuevo mensaje",
         contact_info_title: "Información de Contacto",
         contact_info_desc: "¿Tienes un proyecto en mente o buscas un perfil profesional como el mío? Escríbeme y conversemos.",
         contact_email: "Correo Electrónico",
@@ -74,11 +78,11 @@ const translations = {
         
         contact_form_name: "Nombre",
         contact_form_name_placeholder: "Tu nombre",
-        contact_form_email: "Correo Electrónico",
+        contact_form_email: "Correo",
         contact_form_email_placeholder: "tu@correo.com",
         contact_form_message: "Mensaje",
-        contact_form_message_placeholder: "¿En qué puedo ayudarte?",
-        contact_form_submit: "Enviar Mensaje",
+        contact_form_message_placeholder: "Cuéntame qué tienes en mente…",
+        contact_form_submit: "Enviar mensaje",
         contact_form_sending: "Enviando...",
         contact_form_success: "¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.",
         contact_form_error: "Hubo un problema al enviar el mensaje. Por favor intenta de nuevo.",
@@ -195,6 +199,10 @@ const translations = {
 
         // Contact Section
         contact_title: "Let's Work <span class=\"highlight\">Together</span>",
+        contact_lead: "Got a project or an opening? Reach me wherever is easiest for you.",
+        contact_channel_email: "Email",
+        contact_to: "To",
+        compose_title: "new message",
         contact_info_title: "Contact Information",
         contact_info_desc: "Do you have a project in mind or are you looking for a professional profile like mine? Write to me and let's talk.",
         contact_email: "Email Address",
@@ -204,11 +212,11 @@ const translations = {
         
         contact_form_name: "Name",
         contact_form_name_placeholder: "Your name",
-        contact_form_email: "Email Address",
+        contact_form_email: "Email",
         contact_form_email_placeholder: "your@email.com",
         contact_form_message: "Message",
-        contact_form_message_placeholder: "How can I help you?",
-        contact_form_submit: "Send Message",
+        contact_form_message_placeholder: "Tell me what you have in mind…",
+        contact_form_submit: "Send message",
         contact_form_sending: "Sending...",
         contact_form_success: "Message sent successfully! I will get in touch with you soon.",
         contact_form_error: "There was a problem sending the message. Please try again.",

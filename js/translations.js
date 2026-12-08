@@ -3,6 +3,7 @@ const translations = {
         // Nav Links
         nav_home: "Inicio",
         nav_about: "Sobre Mí",
+        nav_experience: "Experiencia",
         nav_skills: "Habilidades",
         nav_projects: "Proyectos",
         nav_contact: "Contacto",
@@ -12,7 +13,7 @@ const translations = {
         // Hero Section
         hero_subtitle: "Hola, soy Juan Sebastian Carvajal",
         hero_title: "Desarrollador de <br> <span class=\"highlight\">Software</span>",
-        hero_desc: "Estudiante de Análisis y Desarrollo de Software en el SENA. Me apasiona entregar productos de calidad, enfocados en una sólida arquitectura, escalabilidad e innovación, siempre adaptándome a las necesidades del usuario.",
+        hero_desc: "Tecnólogo en formación en Análisis y Desarrollo de Software (SENA) y practicante en Tata Consultancy Services. Me apasiona entregar productos de calidad, enfocados en una sólida arquitectura, escalabilidad e innovación, siempre adaptándome a las necesidades del usuario.",
         btn_view_cv: "Ver CV",
         btn_view_projects: "Ver Proyectos",
         scroll_down: "Deslizar",
@@ -28,13 +29,23 @@ const translations = {
         about_card4_title: "Enfoque en el Usuario",
         about_card4_desc: "Me enfoco en lo que el cliente o usuario necesita, adaptando mis desarrollos para ser lo más similar a sus requerimientos exactos.",
 
+        // Experience Section
+        exp_title: "<span class=\"highlight\">Experiencia</span>",
+        exp_badge_current: "Actual",
+        exp1_date: "Dic 2026 — Actualidad",
+        exp1_role: "Practicante de Desarrollo de Software",
+        exp1_desc: "Etapa productiva del Tecnólogo en Análisis y Desarrollo de Software (SENA) en una de las consultoras de TI más grandes del mundo.",
+        exp2_date: "2024 — Actualidad",
+        exp2_role: "Desarrollador Full Stack",
+        exp2_company: "Proyectos independientes y académicos",
+        exp2_desc: "Ciclo completo de desarrollo: análisis de requerimientos, arquitectura MVC, modelado de bases de datos MySQL y despliegue en un VPS propio con Docker, Dokploy y Traefik. Pedidos LYD está en producción con usuarios reales.",
+
         // Skills Section
         skills_title: "Stack & <span class=\"highlight\">Habilidades</span>",
         skill_mvc: "Arquitectura MVC",
         skill_responsive: "Diseño Res.",
         skill_db: "Draw.io / DB",
         skill_ai: "IAs Dev",
-        skill_english: "Inglés A1",
 
         // Projects Section
         projects_title: "Mis <span class=\"highlight\">Proyectos</span>",
@@ -50,7 +61,7 @@ const translations = {
         project5_desc: "Plataforma de gestión académica para el registro y consulta de juicios evaluativos de aprendices en el SENA.",
         btn_view_project: "Ver Proyecto",
         btn_download_zip: "Descargar ZIP",
-        btn_view_all_projects: "Ver todos los proyectos",
+        btn_view_code: "Ver código",
 
         // Contact Section
         contact_title: "Trabajemos <span class=\"highlight\">Juntos</span>",
@@ -81,7 +92,6 @@ const translations = {
         footer_note: "Florencia, Caquetá, Colombia. Diseñado y construido con las mejores prácticas.",
 
         // Modals / Lightbox
-        modal_projects_title: "Todos los <span class=\"highlight\">Proyectos</span>",
         lightbox_alt: "Vista Ampliada",
 
         // CV Page (cv_sebastian.html)
@@ -93,7 +103,7 @@ const translations = {
         cv_lang_es: "Español",
         cv_lang_es_level: "Nativo",
         cv_lang_en: "Inglés",
-        cv_lang_en_level: "A1 (Básico / SENA)",
+        cv_lang_en_level: "Básico (certificado SENA)",
         cv_section_skills: "HABILIDADES",
         cv_skill_backend: "Backend",
         cv_skill_frontend: "Frontend",
@@ -101,15 +111,18 @@ const translations = {
         cv_skill_tools: "Herramientas",
         cv_role: "DESARROLLADOR DE SOFTWARE",
         cv_about_title: "SOBRE MÍ",
-        cv_about_desc: "Desarrollador de software enfocado en construir productos que no solo funcionen, sino que destaquen por su diseño y estructura. Me apasiona la arquitectura limpia, el código escalable y garantizar una experiencia de usuario que se adapte exactamente a las necesidades. Busco siempre encontrar el equilibrio entre la solución técnica eficaz y la innovación, asegurando máxima calidad en cada entrega.",
+        cv_about_desc: "Desarrollador de software enfocado en construir productos que funcionen y destaquen por su diseño y estructura. Me apasionan la arquitectura limpia, el código escalable y una experiencia de usuario que responda a lo que de verdad se necesita, con calidad en cada entrega.",
         cv_experience_title: "EXPERIENCIA",
+        cv_exp_tcs_date: "Dic 2026 - Act",
+        cv_exp_tcs_role: "Practicante de Desarrollo de Software",
+        cv_exp_tcs_desc: "Etapa productiva del Tecnólogo en Análisis y Desarrollo de Software (SENA).",
         cv_exp_role: "Desarrollador Principal",
         cv_exp_company: "Proyectos Independientes y Académicos",
-        cv_exp_desc: "Responsable de todo el ciclo de desarrollo en diversos proyectos: análisis de requerimientos, diseño de arquitectura (MVC), modelado de bases de datos, implementación Full Stack y despliegue. He trabajado enfocándome en soluciones eficientes y resolución de problemas técnicos complejos.",
+        cv_exp_desc: "Ciclo completo de desarrollo: análisis de requerimientos, arquitectura MVC, modelado de bases de datos, implementación Full Stack y despliegue en VPS propio con Docker.",
         cv_projects_title: "PROYECTOS DESTACADOS",
-        cv_proj1_desc: "Sistema integral de gestión de pedidos, actualmente en producción. Desarrollo completo encargado del análisis, diseño de arquitectura y solución de requerimientos en tiempo real.",
+        cv_proj1_desc: "Sistema de gestión de pedidos en producción. A cargo del análisis, la arquitectura y la solución de requerimientos en tiempo real.",
         cv_proj2_desc: "Plataforma SaaS multi-clínica de gestión veterinaria (v2): grafo de conocimiento clínico que sugiere diagnósticos y bloquea fármacos tóxicos o alérgenos al recetar, agenda con triage que se reajusta sola ante retrasos, portal del propietario, carnet QR de emergencia y pagos con Wompi. PHP MVC, MySQL, Docker y CI.",
-        cv_proj3_desc: "Sistema de encuestas offline diseñado para la recolección de datos en campo sin necesidad de conexión activa a internet.",
+        cv_proj3_desc: "Sistema de encuestas para recolectar datos en campo sin conexión a internet.",
         cv_education_title: "EDUCACIÓN",
         cv_edu_adso: "Tecnólogo en Análisis y Desarrollo de Software",
         cv_edu_sena: "SENA — Florencia",
@@ -120,6 +133,7 @@ const translations = {
         // Nav Links
         nav_home: "Home",
         nav_about: "About Me",
+        nav_experience: "Experience",
         nav_skills: "Skills",
         nav_projects: "Projects",
         nav_contact: "Contact",
@@ -129,7 +143,7 @@ const translations = {
         // Hero Section
         hero_subtitle: "Hi, I'm Juan Sebastian Carvajal",
         hero_title: "Software <br> <span class=\"highlight\">Developer</span>",
-        hero_desc: "Software Analysis and Development student at SENA. I am passionate about delivering quality products focused on a solid architecture, scalability, and innovation, always adapting to user needs.",
+        hero_desc: "Software Analysis and Development technologist in training (SENA) and intern at Tata Consultancy Services. I am passionate about delivering quality products focused on a solid architecture, scalability, and innovation, always adapting to user needs.",
         btn_view_cv: "View CV",
         btn_view_projects: "View Projects",
         scroll_down: "Scroll",
@@ -145,13 +159,23 @@ const translations = {
         about_card4_title: "User-Centric Focus",
         about_card4_desc: "I focus on what the client or user needs, adapting my developments to match their exact requirements.",
 
+        // Experience Section
+        exp_title: "<span class=\"highlight\">Experience</span>",
+        exp_badge_current: "Current",
+        exp1_date: "Dec 2026 — Present",
+        exp1_role: "Software Development Intern",
+        exp1_desc: "Apprenticeship stage of the Software Analysis and Development technology program (SENA) at one of the world's largest IT consulting firms.",
+        exp2_date: "2024 — Present",
+        exp2_role: "Full Stack Developer",
+        exp2_company: "Freelance & academic projects",
+        exp2_desc: "Full development lifecycle: requirements analysis, MVC architecture, MySQL database modeling and deployment on my own VPS with Docker, Dokploy and Traefik. Pedidos LYD runs in production with real users.",
+
         // Skills Section
         skills_title: "Stack & <span class=\"highlight\">Skills</span>",
         skill_mvc: "MVC Architecture",
         skill_responsive: "Responsive Design",
         skill_db: "Draw.io / DB",
         skill_ai: "Dev AI tools",
-        skill_english: "English A1",
 
         // Projects Section
         projects_title: "My <span class=\"highlight\">Projects</span>",
@@ -167,7 +191,7 @@ const translations = {
         project5_desc: "Academic management platform for recording and querying evaluative judgments of apprentices at SENA.",
         btn_view_project: "View Project",
         btn_download_zip: "Download ZIP",
-        btn_view_all_projects: "View all projects",
+        btn_view_code: "View code",
 
         // Contact Section
         contact_title: "Let's Work <span class=\"highlight\">Together</span>",
@@ -198,7 +222,6 @@ const translations = {
         footer_note: "Florencia, Caquetá, Colombia. Designed and built with best practices.",
 
         // Modals / Lightbox
-        modal_projects_title: "All <span class=\"highlight\">Projects</span>",
         lightbox_alt: "Enlarged View",
 
         // CV Page (cv_sebastian.html)
@@ -210,7 +233,7 @@ const translations = {
         cv_lang_es: "Spanish",
         cv_lang_es_level: "Native",
         cv_lang_en: "English",
-        cv_lang_en_level: "A1 (Basic / SENA)",
+        cv_lang_en_level: "Basic (SENA certificate)",
         cv_section_skills: "SKILLS",
         cv_skill_backend: "Backend",
         cv_skill_frontend: "Frontend",
@@ -218,15 +241,18 @@ const translations = {
         cv_skill_tools: "Tools",
         cv_role: "SOFTWARE DEVELOPER",
         cv_about_title: "ABOUT ME",
-        cv_about_desc: "Software developer focused on building products that not only work, but stand out for their design and structure. I am passionate about clean architecture, scalable code, and ensuring a user experience that adapts exactly to requirements. I always seek to find the balance between an effective technical solution and innovation, ensuring maximum quality in every delivery.",
+        cv_about_desc: "Software developer focused on building products that work and stand out for their design and structure. I am passionate about clean architecture, scalable code and a user experience that meets real needs, with quality in every delivery.",
         cv_experience_title: "EXPERIENCE",
+        cv_exp_tcs_date: "Dec 2026 - Present",
+        cv_exp_tcs_role: "Software Development Intern",
+        cv_exp_tcs_desc: "Apprenticeship stage of the Software Analysis and Development technology program (SENA).",
         cv_exp_role: "Lead Developer",
         cv_exp_company: "Freelance & Academic Projects",
-        cv_exp_desc: "Responsible for the entire development lifecycle in various projects: requirements analysis, architecture design (MVC), database modeling, Full Stack implementation, and deployment. I have focused on efficient solutions and solving complex technical problems.",
+        cv_exp_desc: "Full development lifecycle: requirements analysis, MVC architecture, database modeling, Full Stack implementation and deployment on my own VPS with Docker.",
         cv_projects_title: "FEATURED PROJECTS",
-        cv_proj1_desc: "Comprehensive order management system, currently in production. Complete development in charge of analysis, architecture design, and real-time requirement resolution.",
+        cv_proj1_desc: "Order management system in production. In charge of analysis, architecture and real-time requirement resolution.",
         cv_proj2_desc: "Multi-clinic SaaS platform for veterinary management (v2): clinical knowledge graph that suggests diagnoses and blocks toxic drugs or allergens at prescription time, triage-based scheduling that rebalances itself when appointments run late, owner portal, QR emergency pet ID and Wompi payments. PHP MVC, MySQL, Docker and CI.",
-        cv_proj3_desc: "Offline survey system designed for field data collection without an active internet connection.",
+        cv_proj3_desc: "Survey system for field data collection without an internet connection.",
         cv_education_title: "EDUCATION",
         cv_edu_adso: "Technologist in Software Analysis and Development",
         cv_edu_sena: "SENA — Florencia",

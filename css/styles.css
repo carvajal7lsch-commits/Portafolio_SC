@@ -1134,111 +1134,95 @@ h1, h2, h3, h4 {
     height: 16px;
 }
 
-/* Formulario tipo "nuevo mensaje" */
-.compose {
-    background: rgba(12, 12, 16, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+/* Formulario en filas (mismo lenguaje que la lista de canales) */
+.field-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.compose-bar {
-    display: flex;
+.field-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
     align-items: center;
     gap: 14px;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color var(--transition-fast);
 }
 
-.compose-title {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-}
-
-.compose-field {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.compose-label {
-    flex: 0 0 64px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.compose-to {
-    padding: 14px 0;
-    color: var(--text-primary);
+.field-row label {
     font-size: 0.95rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
 }
 
-.compose input,
-.compose textarea {
+.field-row input,
+.field-row textarea {
     width: 100%;
     background: transparent;
     border: none;
     color: var(--text-primary);
     font-family: var(--font-main);
     font-size: 1rem;
+    font-weight: 500;
+    padding: 16px 0;
 }
 
-.compose input {
-    padding: 14px 0;
+.field-row--message {
+    align-items: start;
 }
 
-.compose textarea {
-    display: block;
-    padding: 18px 20px;
-    min-height: 130px;
+.field-row--message label {
+    padding-top: 16px;
+}
+
+.field-row textarea {
+    min-height: 110px;
     resize: vertical;
     line-height: 1.6;
+    font-weight: 400;
 }
 
-.compose input::placeholder,
-.compose textarea::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+.field-row input::placeholder,
+.field-row textarea::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+    font-weight: 400;
 }
 
-.compose input:focus,
-.compose textarea:focus {
+.field-row input:focus,
+.field-row textarea:focus {
     outline: none;
 }
 
-.compose-field:focus-within {
-    box-shadow: inset 2px 0 0 var(--accent-color);
+.field-row:focus-within {
+    border-bottom-color: var(--accent-color);
+    box-shadow: 0 1px 0 var(--accent-color);
 }
 
-.compose textarea:focus-visible {
-    box-shadow: inset 2px 0 0 var(--accent-color);
+.field-row:focus-within label {
+    color: var(--accent-color);
 }
 
-.compose-footer {
+.form-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 16px;
-    padding: 14px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 22px;
 }
 
-.compose-send {
-    padding: 10px 22px;
-}
-
-.compose-footer .form-status {
+.form-actions .form-status {
     margin: 0 auto 0 0;
     padding: 0;
     border: none;
     background: none;
     font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+    /* Ambas frases ocupan dos líneas para que las listas arranquen alineadas */
+    .contact-layout .contact-lead {
+        min-height: calc(1.15rem * 1.6 * 2);
+    }
 }
 
 .visually-hidden {
@@ -1254,10 +1238,7 @@ h1, h2, h3, h4 {
     .contact-section.section-padding { padding: 60px 0; }
     .channel { grid-template-columns: 22px 1fr; }
     .channel-name { display: none; }
-    .compose-field { padding: 0 16px; }
-    .compose-label { flex-basis: 56px; }
-    .compose textarea { padding: 16px; }
-    .compose-footer { padding: 12px 16px; }
+    .field-row { grid-template-columns: 72px 1fr; }
 }
 
 /* =========================================

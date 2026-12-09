@@ -24,7 +24,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=2.8">
+    <link rel="stylesheet" href="css/styles.css?v=2.9">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -550,36 +550,30 @@
                         <p class="contact-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="contact_location_val">Florencia, Caquetá, Colombia</span></p>
                     </div>
 
-                    <form id="contact-form" class="compose">
-                        <div class="compose-bar">
-                            <div class="window-dots" aria-hidden="true">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
+                    <form id="contact-form" class="contact-form-lines">
+                        <p class="contact-lead" data-i18n="contact_form_lead">O déjame un mensaje aquí y te respondo
+                            al correo.</p>
+                        <div class="field-list">
+                            <div class="field-row">
+                                <label for="name" data-i18n="contact_form_name">Nombre</label>
+                                <input type="text" id="name" name="name" required autocomplete="name"
+                                    placeholder="Tu nombre" data-i18n-placeholder="contact_form_name_placeholder">
                             </div>
-                            <span class="compose-title" data-i18n="compose_title">nuevo mensaje</span>
+                            <div class="field-row">
+                                <label for="email" data-i18n="contact_form_email">Correo</label>
+                                <input type="email" id="email" name="email" required autocomplete="email"
+                                    placeholder="tu@correo.com" data-i18n-placeholder="contact_form_email_placeholder">
+                            </div>
+                            <div class="field-row field-row--message">
+                                <label for="message" data-i18n="contact_form_message">Mensaje</label>
+                                <textarea id="message" name="message" rows="4" required
+                                    placeholder="Cuéntame qué tienes en mente…"
+                                    data-i18n-placeholder="contact_form_message_placeholder"></textarea>
+                            </div>
                         </div>
-                        <div class="compose-field">
-                            <span class="compose-label" data-i18n="contact_to">Para</span>
-                            <span class="compose-to">Sebastián Carvajal &lt;carvajal7lsch@gmail.com&gt;</span>
-                        </div>
-                        <div class="compose-field">
-                            <label for="name" class="compose-label" data-i18n="contact_form_name">Nombre</label>
-                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre"
-                                data-i18n-placeholder="contact_form_name_placeholder">
-                        </div>
-                        <div class="compose-field">
-                            <label for="email" class="compose-label" data-i18n="contact_form_email">Correo</label>
-                            <input type="email" id="email" name="email" required autocomplete="email"
-                                placeholder="tu@correo.com" data-i18n-placeholder="contact_form_email_placeholder">
-                        </div>
-                        <label for="message" class="visually-hidden" data-i18n="contact_form_message">Mensaje</label>
-                        <textarea id="message" name="message" rows="6" required
-                            placeholder="Cuéntame qué tienes en mente…"
-                            data-i18n-placeholder="contact_form_message_placeholder"></textarea>
-                        <div class="compose-footer">
+                        <div class="form-actions">
                             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-                            <button type="submit" class="btn btn-primary compose-send"
+                            <button type="submit" class="btn btn-primary"
                                 data-i18n="contact_form_submit">Enviar mensaje</button>
                         </div>
                     </form>
@@ -657,7 +651,7 @@
                 <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
             </div>
 
-            <script src="js/translations.js?v=2.7"></script>
+            <script src="js/translations.js?v=2.8"></script>
             <script src="js/main.js?v=2.7"></script>
             <script src="js/kinetic-grid.js"></script>
             <script type="module" src="js/particle-visualizer.js"></script>

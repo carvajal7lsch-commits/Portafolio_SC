@@ -66,9 +66,8 @@ const translations = {
         // Contact Section
         contact_title: "Trabajemos <span class=\"highlight\">Juntos</span>",
         contact_lead: "¿Tienes un proyecto o una vacante? Escríbeme por donde te quede más fácil.",
+        contact_form_lead: "O déjame un mensaje aquí y te respondo al correo.",
         contact_channel_email: "Correo",
-        contact_to: "Para",
-        compose_title: "nuevo mensaje",
         contact_info_title: "Información de Contacto",
         contact_info_desc: "¿Tienes un proyecto en mente o buscas un perfil profesional como el mío? Escríbeme y conversemos.",
         contact_email: "Correo Electrónico",
@@ -200,9 +199,8 @@ const translations = {
         // Contact Section
         contact_title: "Let's Work <span class=\"highlight\">Together</span>",
         contact_lead: "Got a project or an opening? Reach me wherever is easiest for you.",
+        contact_form_lead: "Or leave me a message here and I'll reply by email.",
         contact_channel_email: "Email",
-        contact_to: "To",
-        compose_title: "new message",
         contact_info_title: "Contact Information",
         contact_info_desc: "Do you have a project in mind or are you looking for a professional profile like mine? Write to me and let's talk.",
         contact_email: "Email Address",

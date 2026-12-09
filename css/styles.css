@@ -1134,71 +1134,70 @@ h1, h2, h3, h4 {
     height: 16px;
 }
 
-/* Formulario en filas (mismo lenguaje que la lista de canales) */
-.field-list {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.field-row {
+/* Formulario con etiquetas flotantes, sin contenedor */
+.ff-row {
     display: grid;
-    grid-template-columns: 92px 1fr;
-    align-items: center;
+    grid-template-columns: 1fr 1fr;
     gap: 14px;
-    padding: 0 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    transition: border-color var(--transition-fast);
 }
 
-.field-row label {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    transition: color var(--transition-fast);
+.ff {
+    position: relative;
+    margin-bottom: 14px;
 }
 
-.field-row input,
-.field-row textarea {
+.ff input,
+.ff textarea {
     width: 100%;
-    background: transparent;
-    border: none;
+    background: rgba(14, 14, 18, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
     color: var(--text-primary);
     font-family: var(--font-main);
     font-size: 1rem;
-    font-weight: 500;
-    padding: 16px 0;
+    padding: 24px 14px 8px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.field-row--message {
-    align-items: start;
-}
-
-.field-row--message label {
-    padding-top: 16px;
-}
-
-.field-row textarea {
-    min-height: 110px;
+.ff textarea {
+    min-height: 150px;
     resize: vertical;
     line-height: 1.6;
-    font-weight: 400;
 }
 
-.field-row input::placeholder,
-.field-row textarea::placeholder {
-    color: rgba(255, 255, 255, 0.28);
-    font-weight: 400;
+.ff label {
+    position: absolute;
+    left: 15px;
+    top: 16px;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    transition: top var(--transition-fast), font-size var(--transition-fast), color var(--transition-fast);
 }
 
-.field-row input:focus,
-.field-row textarea:focus {
+.ff input:hover,
+.ff textarea:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ff input:focus,
+.ff textarea:focus {
     outline: none;
+    border-color: var(--accent-color);
+    background-color: rgba(16, 20, 30, 0.95);
 }
 
-.field-row:focus-within {
-    border-bottom-color: var(--accent-color);
-    box-shadow: 0 1px 0 var(--accent-color);
+.ff input:focus + label,
+.ff input:not(:placeholder-shown) + label,
+.ff textarea:focus + label,
+.ff textarea:not(:placeholder-shown) + label {
+    top: 7px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
 }
 
-.field-row:focus-within label {
+.ff input:focus + label,
+.ff textarea:focus + label {
     color: var(--accent-color);
 }
 
@@ -1207,7 +1206,7 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: flex-end;
     gap: 16px;
-    margin-top: 22px;
+    margin-top: 4px;
 }
 
 .form-actions .form-status {
@@ -1218,11 +1217,8 @@ h1, h2, h3, h4 {
     font-size: 0.9rem;
 }
 
-@media (min-width: 900px) {
-    /* Ambas frases ocupan dos líneas para que las listas arranquen alineadas */
-    .contact-layout .contact-lead {
-        min-height: calc(1.15rem * 1.6 * 2);
-    }
+@media (max-width: 600px) {
+    .ff-row { grid-template-columns: 1fr; gap: 0; }
 }
 
 .visually-hidden {
@@ -1238,7 +1234,6 @@ h1, h2, h3, h4 {
     .contact-section.section-padding { padding: 60px 0; }
     .channel { grid-template-columns: 22px 1fr; }
     .channel-name { display: none; }
-    .field-row { grid-template-columns: 72px 1fr; }
 }
 
 /* =========================================

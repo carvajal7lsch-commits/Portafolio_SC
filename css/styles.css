@@ -1052,7 +1052,7 @@ h1, h2, h3, h4 {
 
 .contact-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     max-width: 1040px;
     margin: 0 auto;
@@ -1067,10 +1067,22 @@ h1, h2, h3, h4 {
 }
 
 /* Canales directos */
+.contact-section {
+    --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+.contact-heading {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    max-width: 20ch;
+    margin-bottom: 10px;
+}
+
 .contact-lead {
-    font-size: 1.15rem;
+    font-size: 1rem;
     line-height: 1.6;
-    color: var(--text-primary);
+    color: var(--text-secondary);
     max-width: 34ch;
     margin-bottom: 24px;
 }
@@ -1082,7 +1094,7 @@ h1, h2, h3, h4 {
 
 .channel {
     display: grid;
-    grid-template-columns: 22px 92px 1fr;
+    grid-template-columns: 22px 92px minmax(0, 1fr);
     align-items: center;
     gap: 14px;
     padding: 16px 4px;
@@ -1098,7 +1110,10 @@ h1, h2, h3, h4 {
 }
 
 .channel-name {
-    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .channel-value {
@@ -1120,34 +1135,59 @@ h1, h2, h3, h4 {
     color: var(--accent-color);
 }
 
-.contact-location {
+/* Ubicación y horario */
+.contact-meta {
+    margin-top: 22px;
+}
+
+.meta-row {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 4px;
+}
+
+.meta-row dt,
+.contact-form label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--text-secondary);
-    font-size: 0.9rem;
 }
 
-.contact-location svg {
-    width: 16px;
-    height: 16px;
+.meta-row dd {
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    text-align: right;
 }
 
-/* Formulario con etiquetas flotantes, sin contenedor */
-.ff-row {
+/* Formulario: etiqueta arriba, campo debajo */
+.cf-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
 
-.ff {
+.cf-field {
     position: relative;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
 }
 
-.ff input,
-.ff textarea {
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    transition: color var(--transition-fast);
+}
+
+.cf-field:focus-within label {
+    color: var(--accent-color);
+}
+
+.contact-form input,
+.contact-form textarea {
     width: 100%;
     background: rgba(14, 14, 18, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1155,51 +1195,45 @@ h1, h2, h3, h4 {
     color: var(--text-primary);
     font-family: var(--font-main);
     font-size: 1rem;
-    padding: 24px 14px 8px;
+    padding: 14px;
     transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.ff textarea {
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-form textarea {
     min-height: 150px;
     resize: vertical;
     line-height: 1.6;
 }
 
-.ff label {
-    position: absolute;
-    left: 15px;
-    top: 16px;
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.4);
-    pointer-events: none;
-    transition: top var(--transition-fast), font-size var(--transition-fast), color var(--transition-fast);
-}
-
-.ff input:hover,
-.ff textarea:hover {
+.contact-form input:hover,
+.contact-form textarea:hover {
     border-color: rgba(255, 255, 255, 0.16);
 }
 
-.ff input:focus,
-.ff textarea:focus {
+.contact-form input:focus,
+.contact-form textarea:focus {
     outline: none;
     border-color: var(--accent-color);
     background-color: rgba(16, 20, 30, 0.95);
 }
 
-.ff input:focus + label,
-.ff input:not(:placeholder-shown) + label,
-.ff textarea:focus + label,
-.ff textarea:not(:placeholder-shown) + label {
-    top: 7px;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
+.cf-counter {
+    display: block;
+    margin-top: 6px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.35);
+    transition: color var(--transition-fast);
 }
 
-.ff input:focus + label,
-.ff textarea:focus + label {
-    color: var(--accent-color);
-}
+.cf-counter.is-near { color: #fbbf24; }
+.cf-counter.is-full { color: #f87171; }
 
 .form-actions {
     display: flex;
@@ -1218,7 +1252,7 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 600px) {
-    .ff-row { grid-template-columns: 1fr; gap: 0; }
+    .cf-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 .visually-hidden {
@@ -1232,7 +1266,7 @@ h1, h2, h3, h4 {
 
 @media (max-width: 600px) {
     .contact-section.section-padding { padding: 60px 0; }
-    .channel { grid-template-columns: 22px 1fr; }
+    .channel { grid-template-columns: 22px minmax(0, 1fr); }
     .channel-name { display: none; }
 }
 

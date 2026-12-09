@@ -1043,159 +1043,225 @@ h1, h2, h3, h4 {
    CONTACTO
 ========================================= */
 .contact-section.section-padding {
-    padding: 72px 0;
+    padding: 64px 0;
 }
 
 .contact-section .section-title {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
 }
 
-.contact-grid {
+.contact-layout {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
-    max-width: 1000px;
+    gap: 40px;
+    max-width: 1040px;
     margin: 0 auto;
 }
 
 @media (min-width: 900px) {
-    .contact-grid {
-        grid-template-columns: 1fr 1.4fr;
-        gap: 24px;
+    .contact-layout {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 56px;
+        align-items: start;
     }
 }
 
-.contact-info-card {
-    background: linear-gradient(145deg, rgba(25, 25, 30, 0.5) 0%, rgba(15, 15, 20, 0.7) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    padding: 32px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.contact-info-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
-    color: #ffffff;
-}
-
-.contact-desc {
-    color: var(--text-secondary);
-    font-size: 1rem;
+/* Canales directos */
+.contact-lead {
+    font-size: 1.15rem;
     line-height: 1.6;
+    color: var(--text-primary);
+    max-width: 34ch;
     margin-bottom: 24px;
 }
 
-.contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.channel-list {
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.contact-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(59, 130, 246, 0.1);
-    color: var(--accent-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.contact-icon svg {
-    width: 20px;
-    height: 20px;
-}
-
-.contact-text {
-    display: flex;
-    flex-direction: column;
-}
-
-.contact-text span:first-child {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 2px;
-}
-
-.contact-text span:last-child,
-.contact-text a {
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: #ffffff;
-    transition: color var(--transition-fast);
-}
-
-.contact-text a:hover {
-    color: var(--accent-color);
-}
-
-.contact-form-card {
-    background: linear-gradient(145deg, rgba(25, 25, 30, 0.5) 0%, rgba(15, 15, 20, 0.7) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    padding: 32px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.form-row {
+.channel {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: 22px 92px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast), padding-left var(--transition-fast);
 }
 
-@media (max-width: 600px) {
-    .form-row { grid-template-columns: 1fr; gap: 0; }
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 96px;
-}
-
-.form-group label {
+.channel-icon svg {
+    width: 18px;
+    height: 18px;
     display: block;
-    margin-bottom: 6px;
+}
+
+.channel-name {
+    font-size: 0.95rem;
+}
+
+.channel-value {
+    color: var(--text-primary);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.channel:hover,
+.channel:focus-visible {
+    color: var(--accent-color);
+    padding-left: 10px;
+}
+
+.channel:hover .channel-value,
+.channel:focus-visible .channel-value {
+    color: var(--accent-color);
+}
+
+.contact-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
     color: var(--text-secondary);
     font-size: 0.9rem;
-    font-weight: 500;
 }
 
-.form-group input, 
-.form-group textarea {
+.contact-location svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Formulario con etiquetas flotantes, sin contenedor */
+.ff-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ff {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.ff input,
+.ff textarea {
     width: 100%;
-    padding: 11px 14px;
-    background-color: rgba(5, 5, 5, 0.6);
+    background: rgba(14, 14, 18, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     color: var(--text-primary);
     font-family: var(--font-main);
     font-size: 1rem;
-    transition: all var(--transition-fast);
+    padding: 24px 14px 8px;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.form-group input:focus, 
-.form-group textarea:focus {
+.ff textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ff label {
+    position: absolute;
+    left: 15px;
+    top: 16px;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    transition: top var(--transition-fast), font-size var(--transition-fast), color var(--transition-fast);
+}
+
+.ff input:hover,
+.ff textarea:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ff input:focus,
+.ff textarea:focus {
     outline: none;
     border-color: var(--accent-color);
-    background-color: rgba(5, 5, 5, 0.8);
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+    background-color: rgba(16, 20, 30, 0.95);
+}
+
+.ff input:focus + label,
+.ff input:not(:placeholder-shown) + label,
+.ff textarea:focus + label,
+.ff textarea:not(:placeholder-shown) + label {
+    top: 7px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.ff input:focus + label,
+.ff textarea:focus + label {
+    color: var(--accent-color);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.form-actions .form-status {
+    margin: 0 auto 0 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .ff-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .contact-section.section-padding { padding: 60px 0; }
+    .channel { grid-template-columns: 22px 1fr; }
+    .channel-name { display: none; }
+}
+
+/* =========================================
+   BRILLO DE LA CUADRÍCULA BAJO EL MOUSE
+   Capa fija detrás del contenido, alineada con la cuadrícula estática.
+========================================= */
+.grid-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background-image:
+        radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(59, 130, 246, 0.07), transparent 70%),
+        linear-gradient(rgba(96, 165, 250, 0.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.55) 1px, transparent 1px);
+    background-size: 100% 100%, 60px 60px, 60px 60px;
+    -webkit-mask-image: radial-gradient(circle 240px at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%);
+    mask-image: radial-gradient(circle 240px at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%);
+}
+
+.grid-glow.is-on {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .grid-glow { display: none; }
 }
 
 /* =========================================
@@ -1520,21 +1586,10 @@ h1, h2, h3, h4 {
         margin-bottom: 2.2rem;
     }
     
-    .about-card, 
-    .contact-form-card {
+    .about-card {
         padding: 30px 20px;
     }
     
-    /* Hide contact info card on mobile to show the form directly */
-    .contact-info-card {
-        display: none;
-    }
-    
-    .contact-grid {
-        grid-template-columns: 1fr;
-        max-width: 600px;
-        margin: 0 auto;
-    }
     
     .footer {
         padding: 50px 0 30px;

@@ -295,4 +295,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 500);
         });
     }
+
+    // 10. Brillo de la cuadrícula de fondo bajo el mouse (fuera del hero)
+    const gridGlow = document.querySelector('.grid-glow');
+    if (gridGlow && window.matchMedia('(hover: hover)').matches) {
+        let gx = 0, gy = 0, ticking = false, active = false;
+        const update = () => {
+            gridGlow.style.setProperty('--gx', gx + 'px');
+            gridGlow.style.setProperty('--gy', gy + 'px');
+            gridGlow.classList.toggle('is-on', active);
+            ticking = false;
+        };
+        document.addEventListener('mousemove', (e) => {
+            gx = e.clientX;
+            gy = e.clientY;
+            active = !e.target.closest('.hero-section, .header, .footer');
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => {
+            active = false;
+            requestAnimationFrame(update);
+        });
+    }
 });

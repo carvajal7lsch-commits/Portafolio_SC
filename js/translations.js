@@ -25,7 +25,7 @@ const translations = {
         about_card2_title: "Despliegue & DevOps",
         about_card2_desc: "Experiencia controlando versiones con Git y empaquetando soluciones con Docker, garantizando un despliegue seguro, continuo y eficiente en la nube.",
         about_card3_title: "Educación",
-        about_card3_desc: "Tecnólogo en ADSO (SENA, finaliza 2027) y Bachiller Académico (2024, Col. Juana Velasquez). Resido en Florencia, Caquetá.",
+        about_card3_desc: "Tecnólogo en ADSO (SENA, finaliza 2027) y Bachiller Académico (2024, Col. Juana Velasquez). Resido en Medellín, Antioquia.",
         about_card4_title: "Enfoque en el Usuario",
         about_card4_desc: "Me enfoco en lo que el cliente o usuario necesita, adaptando mis desarrollos para ser lo más similar a sus requerimientos exactos.",
 
@@ -65,21 +65,22 @@ const translations = {
 
         // Contact Section
         contact_title: "Trabajemos <span class=\"highlight\">Juntos</span>",
-        contact_lead: "¿Tienes un proyecto o una vacante? Escríbeme por donde te quede más fácil.",
+        contact_heading: "¿Tienes un proyecto o una vacante? <span class=\"highlight\">Hablemos.</span>",
+        contact_lead: "Escríbeme por donde te quede más fácil.",
         contact_channel_email: "Correo",
         contact_info_title: "Información de Contacto",
         contact_info_desc: "¿Tienes un proyecto en mente o buscas un perfil profesional como el mío? Escríbeme y conversemos.",
         contact_email: "Correo Electrónico",
         contact_phone: "WhatsApp",
         contact_location: "Ubicación",
-        contact_location_val: "Florencia, Caquetá, Colombia",
+        contact_location_val: "Medellín, Colombia · Remoto",
         
         contact_form_name: "Nombre",
         contact_form_name_placeholder: "Tu nombre",
         contact_form_email: "Correo",
         contact_form_email_placeholder: "tu@correo.com",
         contact_form_message: "Mensaje",
-        contact_form_message_placeholder: "Cuéntame qué tienes en mente…",
+        contact_form_message_placeholder: "Cuéntame en qué puedo ayudarte…",
         contact_form_submit: "Enviar mensaje",
         contact_form_sending: "Enviando...",
         contact_form_success: "¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.",
@@ -91,7 +92,7 @@ const translations = {
         footer_nav_title: "Navegación",
         footer_social_title: "Contacto & Social",
         footer_rights: " Juan Sebastian Carvajal. Todos los derechos reservados.",
-        footer_note: "Florencia, Caquetá, Colombia. Diseñado y construido con las mejores prácticas.",
+        footer_note: "Medellín, Antioquia, Colombia. Diseñado y construido con las mejores prácticas.",
 
         // Modals / Lightbox
         lightbox_alt: "Vista Ampliada",
@@ -157,7 +158,7 @@ const translations = {
         about_card2_title: "Deployment & DevOps",
         about_card2_desc: "Experience with version control using Git and packaging solutions with Docker, ensuring a secure, continuous, and efficient cloud deployment.",
         about_card3_title: "Education",
-        about_card3_desc: "Software Development Technologist (SENA, ends 2027) and Academic Bachelor (2024, Juana Velasquez School). Residing in Florencia, Caquetá.",
+        about_card3_desc: "Software Development Technologist (SENA, ends 2027) and Academic Bachelor (2024, Juana Velasquez School). Residing in Medellín, Antioquia.",
         about_card4_title: "User-Centric Focus",
         about_card4_desc: "I focus on what the client or user needs, adapting my developments to match their exact requirements.",
 
@@ -197,21 +198,22 @@ const translations = {
 
         // Contact Section
         contact_title: "Let's Work <span class=\"highlight\">Together</span>",
-        contact_lead: "Got a project or an opening? Reach me wherever is easiest for you.",
+        contact_heading: "Got a project or an opening? <span class=\"highlight\">Let's talk.</span>",
+        contact_lead: "Reach me wherever is easiest for you.",
         contact_channel_email: "Email",
         contact_info_title: "Contact Information",
         contact_info_desc: "Do you have a project in mind or are you looking for a professional profile like mine? Write to me and let's talk.",
         contact_email: "Email Address",
         contact_phone: "WhatsApp",
         contact_location: "Location",
-        contact_location_val: "Florencia, Caquetá, Colombia",
+        contact_location_val: "Medellín, Colombia · Remote",
         
         contact_form_name: "Name",
         contact_form_name_placeholder: "Your name",
         contact_form_email: "Email",
         contact_form_email_placeholder: "your@email.com",
         contact_form_message: "Message",
-        contact_form_message_placeholder: "Tell me what you have in mind…",
+        contact_form_message_placeholder: "Tell me how I can help…",
         contact_form_submit: "Send message",
         contact_form_sending: "Sending...",
         contact_form_success: "Message sent successfully! I will get in touch with you soon.",
@@ -223,7 +225,7 @@ const translations = {
         footer_nav_title: "Navigation",
         footer_social_title: "Contact & Social",
         footer_rights: " Juan Sebastian Carvajal. All rights reserved.",
-        footer_note: "Florencia, Caquetá, Colombia. Designed and built with best practices.",
+        footer_note: "Medellín, Antioquia, Colombia. Designed and built with best practices.",
 
         // Modals / Lightbox
         lightbox_alt: "Enlarged View",

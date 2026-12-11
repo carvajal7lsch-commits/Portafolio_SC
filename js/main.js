@@ -208,6 +208,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 8. Contact Form Submission via FormSubmit AJAX
     const contactForm = document.getElementById('contact-form');
+
+    // Contador de caracteres del mensaje
+    const messageField = document.getElementById('message');
+    const messageCounter = document.getElementById('message-counter');
+    function updateCounter() {
+        if (!messageField || !messageCounter) return;
+        const max = Number(messageField.getAttribute('maxlength')) || 1000;
+        const len = messageField.value.length;
+        messageCounter.textContent = `${len} / ${max}`;
+        messageCounter.classList.toggle('is-near', len >= max * 0.9 && len < max);
+        messageCounter.classList.toggle('is-full', len >= max);
+    }
+    if (messageField) {
+        messageField.addEventListener('input', updateCounter);
+        updateCounter();
+    }
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -237,6 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.success === "true" || data.success === true) {
                     showStatus('contact_form_success', 'success');
                     contactForm.reset();
+                    updateCounter();
                 } else {
                     showStatus('contact_form_error', 'error');
                 }

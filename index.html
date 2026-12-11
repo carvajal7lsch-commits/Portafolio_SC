@@ -22,9 +22,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=3.2">
+    <link rel="stylesheet" href="css/styles.css?v=3.3">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -189,7 +189,7 @@
                         </div>
                         <h3 data-i18n="about_card3_title">Educación</h3>
                         <p data-i18n="about_card3_desc">Tecnólogo en ADSO (SENA, finaliza 2027) y Bachiller Académico
-                            (2024, Col. Juana Velasquez). Resido en Florencia, Caquetá.</p>
+                            (2024, Col. Juana Velasquez). Resido en Medellín, Antioquia.</p>
                     </div>
                     <div class="about-card">
                         <div class="card-icon-wrapper">
@@ -524,8 +524,8 @@
                 <h2 class="section-title" data-i18n="contact_title">Trabajemos <span class="highlight">Juntos</span></h2>
                 <div class="contact-layout">
                     <div class="contact-channels">
-                        <p class="contact-lead" data-i18n="contact_lead">¿Tienes un proyecto o una vacante? Escríbeme
-                            por donde te quede más fácil.</p>
+                        <h3 class="contact-heading" data-i18n="contact_heading">¿Tienes un proyecto o una vacante? <span class="highlight">Hablemos.</span></h3>
+                        <p class="contact-lead" data-i18n="contact_lead">Escríbeme por donde te quede más fácil.</p>
                         <ul class="channel-list">
                             <li><a class="channel" href="https://wa.me/573115265529" target="_blank" rel="noopener noreferrer">
                                 <span class="channel-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.403.002 9.803-4.381 9.805-9.786.001-2.593-1.006-5.032-2.839-6.867-1.833-1.834-4.276-2.843-6.871-2.844-5.409 0-9.813 4.387-9.816 9.791-.001 1.902.486 3.758 1.411 5.378l-.946 3.454 3.631-.951z"/></svg></span>
@@ -548,23 +548,32 @@
                                 <span class="channel-value">carvajal7lsch-commits</span>
                             </a></li>
                         </ul>
-                        <p class="contact-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="contact_location_val">Florencia, Caquetá, Colombia</span></p>
+                        <dl class="contact-meta">
+                            <div class="meta-row">
+                                <dt data-i18n="contact_location">Ubicación</dt>
+                                <dd data-i18n="contact_location_val">Medellín, Colombia · Remoto</dd>
+                            </div>
+                        </dl>
                     </div>
 
-                    <form id="contact-form" class="contact-form-float">
-                        <div class="ff-row">
-                            <div class="ff">
-                                <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
+                    <form id="contact-form" class="contact-form">
+                        <div class="cf-row">
+                            <div class="cf-field">
                                 <label for="name" data-i18n="contact_form_name">Nombre</label>
+                                <input type="text" id="name" name="name" required autocomplete="name" maxlength="80"
+                                    placeholder="Tu nombre" data-i18n-placeholder="contact_form_name_placeholder">
                             </div>
-                            <div class="ff">
-                                <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
+                            <div class="cf-field">
                                 <label for="email" data-i18n="contact_form_email">Correo</label>
+                                <input type="email" id="email" name="email" required autocomplete="email" maxlength="120"
+                                    placeholder="tu@correo.com" data-i18n-placeholder="contact_form_email_placeholder">
                             </div>
                         </div>
-                        <div class="ff">
-                            <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+                        <div class="cf-field">
                             <label for="message" data-i18n="contact_form_message">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" required maxlength="1000"
+                                placeholder="Cuéntame en qué puedo ayudarte…" data-i18n-placeholder="contact_form_message_placeholder"></textarea>
+                            <span class="cf-counter" id="message-counter" aria-live="polite">0 / 1000</span>
                         </div>
                         <div class="form-actions">
                             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -634,7 +643,7 @@
                     <div class="footer-bottom">
                         <p>&copy; <span id="current-year"></span><span data-i18n="footer_rights"> Juan Sebastian
                                 Carvajal. Todos los derechos reservados.</span></p>
-                        <p class="footer-note" data-i18n="footer_note">Florencia, Caquetá, Colombia. Diseñado y
+                        <p class="footer-note" data-i18n="footer_note">Medellín, Antioquia, Colombia. Diseñado y
                             construido con las mejores prácticas.</p>
                     </div>
                 </div>
@@ -646,8 +655,8 @@
                 <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
             </div>
 
-            <script src="js/translations.js?v=2.9"></script>
-            <script src="js/main.js?v=2.9"></script>
+            <script src="js/translations.js?v=3.1"></script>
+            <script src="js/main.js?v=3.0"></script>
             <script src="js/kinetic-grid.js?v=2"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

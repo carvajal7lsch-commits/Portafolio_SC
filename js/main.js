@@ -314,27 +314,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 10. Brillo de la cuadrícula de fondo bajo el mouse (fuera del hero)
+    //     Sigue al mouse con un retraso suave y solo anima mientras se está moviendo.
     const gridGlow = document.querySelector('.grid-glow');
     if (gridGlow && window.matchMedia('(hover: hover)').matches) {
-        let gx = 0, gy = 0, ticking = false, active = false;
-        const update = () => {
-            gridGlow.style.setProperty('--gx', gx + 'px');
-            gridGlow.style.setProperty('--gy', gy + 'px');
-            gridGlow.classList.toggle('is-on', active);
-            ticking = false;
+        const glowInner = gridGlow.querySelector('.grid-glow-inner');
+        const half = 240; // mitad del tamaño de .grid-glow
+        const ease = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.12;
+        let tx = 0, ty = 0, cx = 0, cy = 0, rafId = null, active = false, placed = false;
+
+        const render = () => {
+            const x = cx - half;
+            const y = cy - half;
+            gridGlow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            if (glowInner) glowInner.style.transform = `translate3d(${-x}px, ${-y}px, 0)`;
+        };
+        const step = () => {
+            cx += (tx - cx) * ease;
+            cy += (ty - cy) * ease;
+            render();
+            if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
+                rafId = requestAnimationFrame(step);
+            } else {
+                cx = tx; cy = ty; render();
+                rafId = null;
+            }
         };
         document.addEventListener('mousemove', (e) => {
-            gx = e.clientX;
-            gy = e.clientY;
-            active = !e.target.closest('.hero-section, .header, .footer');
-            if (!ticking) {
-                ticking = true;
-                requestAnimationFrame(update);
+            tx = e.clientX;
+            ty = e.clientY;
+            if (!placed) { cx = tx; cy = ty; placed = true; render(); }
+            const nowActive = !e.target.closest('.hero-section, .header, .footer');
+            if (nowActive !== active) {
+                active = nowActive;
+                gridGlow.classList.toggle('is-on', active);
             }
+            if (rafId === null) rafId = requestAnimationFrame(step);
         }, { passive: true });
         document.addEventListener('mouseleave', () => {
             active = false;
-            requestAnimationFrame(update);
+            gridGlow.classList.remove('is-on');
         });
+    }
+
+    // 11. Pausar las animaciones CSS del hero cuando no está en pantalla
+    const heroSection = document.querySelector('.hero-section');
+    if (heroSection && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            heroSection.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+        }).observe(heroSection);
     }
 });

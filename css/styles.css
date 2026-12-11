@@ -1272,22 +1272,37 @@ h1, h2, h3, h4 {
 
 /* =========================================
    BRILLO DE LA CUADRÍCULA BAJO EL MOUSE
-   Capa fija detrás del contenido, alineada con la cuadrícula estática.
+   Ventana de 480px movida con transform (solo composición, sin repintar).
+   La capa interna se desplaza al revés para quedar alineada con .grid-bg.
 ========================================= */
 .grid-glow {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 480px;
     z-index: -1;
     pointer-events: none;
+    overflow: hidden;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.6s ease;
+    will-change: transform, opacity;
+    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.045), transparent 65%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 0%, rgba(0, 0, 0, 0.5) 30%, rgba(0, 0, 0, 0.15) 55%, transparent 70%);
+    mask-image: radial-gradient(circle at center, #000 0%, rgba(0, 0, 0, 0.5) 30%, rgba(0, 0, 0, 0.15) 55%, transparent 70%);
+}
+
+.grid-glow-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    will-change: transform;
     background-image:
-        radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(59, 130, 246, 0.07), transparent 70%),
-        linear-gradient(rgba(96, 165, 250, 0.55) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(96, 165, 250, 0.55) 1px, transparent 1px);
-    background-size: 100% 100%, 60px 60px, 60px 60px;
-    -webkit-mask-image: radial-gradient(circle 240px at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%);
-    mask-image: radial-gradient(circle 240px at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0,0,0,0.35) 45%, transparent 100%);
+        linear-gradient(rgba(96, 165, 250, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
 }
 
 .grid-glow.is-on {
@@ -1831,14 +1846,22 @@ h1, h2, h3, h4 {
 
 /* =========================================
    CUADRÍCULA ESTÁTICA DE FONDO (fuera del hero)
-   Misma medida (60px) que la cuadrícula animada del hero.
+   Una sola capa fija detrás de todo: no se repinta al hacer scroll.
+   Misma medida (60px) que la cuadrícula animada del hero, que la tapa.
 ========================================= */
-main > section:not(.hero-section) {
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     background-size: 60px 60px;
-    background-attachment: fixed;
+}
+
+.hero-section {
+    background-color: var(--bg-color);
 }
 
 /* =========================================
@@ -1885,7 +1908,7 @@ main > section:not(.hero-section) {
     box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
     z-index: 1000;
     transition: all 0.3s ease;
-    animation: float-pulse 2s infinite;
+    isolation: isolate;
 }
 
 .whatsapp-float svg {
@@ -1900,10 +1923,37 @@ main > section:not(.hero-section) {
     background-color: #1ebe57;
 }
 
+.whatsapp-float::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.6);
+    z-index: -1;
+    animation: float-pulse 2s ease-out infinite;
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
 @keyframes float-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    0% { transform: scale(1); opacity: 0.8; }
+    70% { transform: scale(1.45); opacity: 0; }
+    100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Animaciones del hero en pausa cuando no está en pantalla */
+.hero-section.is-offscreen *,
+.hero-section.is-offscreen *::before,
+.hero-section.is-offscreen *::after {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float::after,
+    .floating-tech-icon,
+    .scroll-arrow {
+        animation: none !important;
+    }
 }
 
 @media (max-width: 768px) {

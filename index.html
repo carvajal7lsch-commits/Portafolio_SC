@@ -24,7 +24,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=3.1">
+    <link rel="stylesheet" href="css/styles.css?v=3.3">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -69,7 +69,8 @@
         </div>
     </header>
 
-    <div class="grid-glow" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="grid-glow" aria-hidden="true"><div class="grid-glow-inner"></div></div>
 
     <main>
         <!-- Hero Section with Spline 3D -->
@@ -654,12 +655,14 @@
                 <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
             </div>
 
-            <script src="js/translations.js?v=3.0"></script>
-            <script src="js/main.js?v=2.8"></script>
-            <script src="js/kinetic-grid.js"></script>
+            <script src="js/translations.js?v=3.1"></script>
+            <script src="js/main.js?v=3.0"></script>
+            <script src="js/kinetic-grid.js?v=2"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
             <script>
+                // Si el CDN de Swiper falla, el resto de la página (p. ej. la cuadrícula del hero) sigue funcionando
+                if (window.Swiper) {
                 // Inicializar Swiper 1 (Izquierda a Derecha)
                 const swiper1 = new Swiper('.swiper-skills-1', {
                     loop: true,
@@ -705,6 +708,7 @@
                         skillSwiper2.addEventListener('mouseenter', () => swiper2.autoplay.stop());
                         skillSwiper2.addEventListener('mouseleave', () => swiper2.autoplay.start());
                     }
+                }
                 }
 
                 // Inicializar Kinetic Grid Background (Estilo Framer)

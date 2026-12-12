@@ -151,6 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', () => fitAll());
     }
 
+    // Pausar el cambio de capturas cuando la tarjeta no se ve
+    if ('IntersectionObserver' in window) {
+        const cardIO = new IntersectionObserver((entries) => entries.forEach((en) => {
+            en.target.classList.toggle('is-offscreen', !en.isIntersecting);
+        }));
+        document.querySelectorAll('.bento-card').forEach((c) => cardIO.observe(c));
+    }
+
     let openDetail = null;
     let lastFocus = null;
 

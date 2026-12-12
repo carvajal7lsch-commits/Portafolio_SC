@@ -865,8 +865,20 @@ h1, h2, h3, h4 {
     object-position: left top;
 }
 
+/* Las capturas de celular no traen barra de estado: se deja una franja arriba
+   con el color de la app para que la Dynamic Island no tape el contenido */
 .device-iphone-14-pro .device-screen {
     object-position: center top;
+    padding-top: 46px;
+    background-color: var(--screen-bg, #ffffff);
+}
+
+/* El MacBook es 16:10 y las capturas suelen ser más anchas: se muestran completas
+   de lado a lado y el espacio que sobra abajo toma el color de fondo de la app */
+.device-macbook-pro .device-screen {
+    object-fit: contain;
+    object-position: center top;
+    background-color: var(--screen-bg, #0d0d12);
 }
 
 /* ---------- Bento: los tres proyectos en una pantalla ---------- */
@@ -1103,6 +1115,37 @@ h1, h2, h3, h4 {
 
     .bento-card .pj-desc {
         display: none;
+    }
+}
+
+/* ---------- Pantallas que se alternan (dos capturas de la misma vista) ----------
+   .rot-b va encima de la primera captura y aparece/desaparece cada ~5 s.
+   Solo anima opacidad; se pausa fuera de pantalla y con movimiento reducido. */
+.rot-b {
+    opacity: 0;
+    animation: rot-swap 10s ease-in-out infinite;
+}
+
+.device-macbook-pro .device-frame > .device-screen.rot-b {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+}
+
+@keyframes rot-swap {
+    0%, 42% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.bento-card.is-offscreen .rot-b,
+.pd-view:not(.is-active) .rot-b {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rot-b {
+        animation: none;
     }
 }
 

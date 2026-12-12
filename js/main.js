@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animatedElements = document.querySelectorAll('.about-card, .skill-category, .bento-tile, .section-title');
+    const animatedElements = document.querySelectorAll('.about-card, .skill-category, .bento-card, .section-title');
     animatedElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
@@ -144,9 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
     fitAll();
     if ('ResizeObserver' in window) {
         const ro = new ResizeObserver((entries) => entries.forEach((en) => {
-            en.target.querySelectorAll(':scope > .fit, :scope > .pd-view > .fit').forEach(fitOne);
+            en.target.querySelectorAll(':scope > .fit, :scope > .bento-media > .fit, :scope > .pd-view > .fit').forEach(fitOne);
         }));
-        document.querySelectorAll('.bento-vis, .pd-stage').forEach((el) => ro.observe(el));
+        document.querySelectorAll('.bento-card, .pd-stage').forEach((el) => ro.observe(el));
     } else {
         window.addEventListener('resize', () => fitAll());
     }

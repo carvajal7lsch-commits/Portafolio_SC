@@ -25,7 +25,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/vendor/devices-lite.css">
-    <link rel="stylesheet" href="css/styles.css?v=3.4">
+    <link rel="stylesheet" href="css/styles.css?v=3.5">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -337,53 +337,59 @@
             <div class="container">
                 <h2 class="section-title" data-i18n="projects_title">Mis <span class="highlight">Proyectos</span></h2>
                 <div class="bento">
-                    <div class="bento-tile bento-vis" style="--t:79, 70, 229;--t2:37, 99, 235;grid-column:1 / 9;grid-row:1 / 5"
-                        data-project-open="lyd" role="button" tabindex="-1" aria-hidden="true">
+                    <article class="bento-card is-big" style="--t:79, 70, 229;--t2:37, 99, 235;grid-column:1 / 8;grid-row:1 / 3">
                         <span class="bento-shape bento-ring" style="width:180px;height:180px;right:-50px;top:-60px"></span><span class="bento-shape bento-orb" style="width:70px;height:70px;left:40px;bottom:40px"></span>
-                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
-                            <div class="bento-fan" style="left:120px;top:70px"><img src="img/proyectos/lyd-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:290px;transform:translateZ(0px)"><img src="img/proyectos/lyd-tablet.png" alt="" loading="lazy" style="left:330px;top:150px;width:300px;height:230px;transform:translateZ(40px)"></div>
-                            <div class="bento-phone" style="left:560px;top:120px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
-                        </div></div>
-                    </div>
-                    <article class="bento-tile bento-info" style="grid-column:9 / 13;grid-row:1 / 5">
-                        <h3>Pedidos LYD</h3>
-                        <p class="pj-where"><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer">lyd.secarvajal.com</a>, <span data-i18n="pj_lyd_note">en producción</span></p>
-                        <p class="pj-desc" data-i18n="pj_lyd_desc">Los vendedores toman pedidos desde el celular en su ruta y la empresa controla clientes, inventario y facturas desde un panel web.</p>
-                        <ul class="pj-feats"><li data-i18n="pj_lyd_f1">Pedidos desde el celular, en ruta</li><li data-i18n="pj_lyd_f2">Inventario del camión y cierre de jornada</li><li data-i18n="pj_lyd_f3">Panel web con clientes y vendedores</li></ul>
-                        <p class="pj-stack">PHP · MySQL · JavaScript · Docker</p>
-                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="lyd" data-i18n="pj_open">Ver proyecto</button><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_lyd_primary">Abrir la app</a></div>
+                        <div class="bento-media" data-project-open="lyd" aria-hidden="true">
+                            <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="bento-scene">
+                                <div class="bento-fan" style="left:120px;top:70px"><img src="img/proyectos/lyd-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:290px;transform:translateZ(0px)"><img src="img/proyectos/lyd-tablet.png" alt="" loading="lazy" style="left:330px;top:150px;width:300px;height:230px;transform:translateZ(40px)"></div>
+                                <div class="bento-phone" style="left:560px;top:120px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+                            </div></div>
+                        </div>
+                        <div class="bento-cap">
+                            <h3>Pedidos LYD</h3>
+                            <p class="pj-where"><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer">lyd.secarvajal.com</a>, <span data-i18n="pj_lyd_note">en producción</span></p>
+                            <p class="pj-desc" data-i18n="pj_lyd_desc">Los vendedores toman pedidos desde el celular en su ruta y la empresa controla clientes, inventario y facturas desde un panel web.</p>
+                            <div class="pj-actions">
+                                <button type="button" class="btn btn-primary" data-project-open="lyd" data-i18n="pj_open">Ver proyecto</button>
+                                <a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_lyd_primary">Abrir la app</a>
+                            </div>
+                        </div>
                     </article>
-                    <div class="bento-tile bento-vis" style="--t:37, 99, 235;--t2:14, 165, 233;grid-column:5 / 13;grid-row:5 / 9"
-                        data-project-open="zooki" role="button" tabindex="-1" aria-hidden="true">
+                    <article class="bento-card " style="--t:37, 99, 235;--t2:14, 165, 233;grid-column:8 / 13;grid-row:1 / 2">
                         <span class="bento-shape bento-orb" style="width:120px;height:120px;left:-30px;top:-30px"></span><span class="bento-shape bento-ring" style="width:110px;height:110px;right:40px;bottom:-40px;border-width:10px"></span>
-                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
-                            <div class="bento-fan" style="left:90px;top:60px"><img src="img/proyectos/zooki-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:280px;transform:translateZ(0px)"><img src="img/proyectos/zooki-tablet.png" alt="" loading="lazy" style="left:300px;top:170px;width:320px;height:160px;transform:translateZ(40px)"></div>
-                            <div class="bento-phone" style="left:600px;top:110px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
-                        </div></div>
-                    </div>
-                    <article class="bento-tile bento-info" style="grid-column:1 / 5;grid-row:5 / 9">
-                        <h3>Zooki</h3>
-                        <p class="pj-where"><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer">zooki.secarvajal.com</a>, <span data-i18n="pj_zooki_note">en línea</span></p>
-                        <p class="pj-desc" data-i18n="pj_zooki_desc">Gestión para clínicas veterinarias: los dueños agendan citas para sus mascotas y la clínica lleva pacientes, agenda y alertas.</p>
-                        <ul class="pj-feats"><li data-i18n="pj_zooki_f1">Citas por mascota desde el celular</li><li data-i18n="pj_zooki_f2">Panel de la clínica con tendencias de citas</li><li data-i18n="pj_zooki_f3">Agenda del día y centro de alertas</li></ul>
-                        <p class="pj-stack">PHP (MVC) · MySQL · JavaScript</p>
-                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="zooki" data-i18n="pj_open">Ver proyecto</button><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_zooki_primary">Abrir la app</a></div>
+                        <div class="bento-media" data-project-open="zooki" aria-hidden="true">
+                            <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="bento-scene">
+                                <div class="bento-fan" style="left:90px;top:60px"><img src="img/proyectos/zooki-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:280px;transform:translateZ(0px)"><img src="img/proyectos/zooki-tablet.png" alt="" loading="lazy" style="left:300px;top:170px;width:320px;height:160px;transform:translateZ(40px)"></div>
+                                <div class="bento-phone" style="left:600px;top:110px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+                            </div></div>
+                        </div>
+                        <div class="bento-cap">
+                            <h3>Zooki</h3>
+                            <p class="pj-where"><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer">zooki.secarvajal.com</a>, <span data-i18n="pj_zooki_note">en línea</span></p>
+                            <p class="pj-desc" data-i18n="pj_zooki_desc">Gestión para clínicas veterinarias: los dueños agendan citas para sus mascotas y la clínica lleva pacientes, agenda y alertas.</p>
+                            <div class="pj-actions">
+                                <button type="button" class="btn btn-primary" data-project-open="zooki" data-i18n="pj_open">Ver proyecto</button>
+                                <a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_zooki_primary">Abrir la app</a>
+                            </div>
+                        </div>
                     </article>
-                    <div class="bento-tile bento-vis" style="--t:8, 145, 178;--t2:34, 211, 238;grid-column:1 / 9;grid-row:9 / 13"
-                        data-project-open="ocr" role="button" tabindex="-1" aria-hidden="true">
+                    <article class="bento-card " style="--t:8, 145, 178;--t2:34, 211, 238;grid-column:8 / 13;grid-row:2 / 3">
                         <span class="bento-shape bento-ring" style="width:220px;height:220px;left:-80px;bottom:-90px"></span><span class="bento-shape bento-orb" style="width:60px;height:60px;right:60px;top:40px"></span>
-                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
-                            <div class="bento-fan" style="left:150px;top:60px"><img src="img/proyectos/ocr-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:600px;height:312px;transform:translateZ(0px)"></div>
-                            
-                        </div></div>
-                    </div>
-                    <article class="bento-tile bento-info" style="grid-column:9 / 13;grid-row:9 / 13">
-                        <h3>Auditoría de Cédulas</h3>
-                        <p class="pj-where" data-i18n="pj_ocr_note">Aplicación para Windows, descargable</p>
-                        <p class="pj-desc" data-i18n="pj_ocr_desc">Extrae con OCR los datos de cédulas escaneadas en PDF y los concilia contra el Excel de inscripciones, marcando lo que no coincide.</p>
-                        <ul class="pj-feats"><li data-i18n="pj_ocr_f1">Lectura de cédulas con OCR</li><li data-i18n="pj_ocr_f2">Conciliación contra el Excel</li><li data-i18n="pj_ocr_f3">Informe de diferencias e historial</li></ul>
-                        <p class="pj-stack">Python · OCR</p>
-                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="ocr" data-i18n="pj_open">Ver proyecto</button><a href="https://github.com/carvajal7lsch-commits/ocr_cruce/releases/download/v1.1.1/AuditoriaCedulas-Windows.zip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_ocr_primary">Descargar para Windows</a></div>
+                        <div class="bento-media" data-project-open="ocr" aria-hidden="true">
+                            <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="bento-scene">
+                                <div class="bento-fan" style="left:150px;top:60px"><img src="img/proyectos/ocr-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:600px;height:312px;transform:translateZ(0px)"></div>
+                                
+                            </div></div>
+                        </div>
+                        <div class="bento-cap">
+                            <h3>Auditoría de Cédulas</h3>
+                            <p class="pj-where" data-i18n="pj_ocr_note">Aplicación para Windows, descargable</p>
+                            <p class="pj-desc" data-i18n="pj_ocr_desc">Extrae con OCR los datos de cédulas escaneadas en PDF y los concilia contra el Excel de inscripciones, marcando lo que no coincide.</p>
+                            <div class="pj-actions">
+                                <button type="button" class="btn btn-primary" data-project-open="ocr" data-i18n="pj_open">Ver proyecto</button>
+                                <a href="https://github.com/carvajal7lsch-commits/ocr_cruce/releases/download/v1.1.1/AuditoriaCedulas-Windows.zip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_ocr_primary">Descargar para Windows</a>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -647,7 +653,7 @@
         </div>
 
             <script src="js/translations.js?v=3.2"></script>
-            <script src="js/main.js?v=3.1"></script>
+            <script src="js/main.js?v=3.2"></script>
             <script src="js/kinetic-grid.js?v=2"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

@@ -869,37 +869,34 @@ h1, h2, h3, h4 {
     object-position: center top;
 }
 
-/* ---------- Bento ---------- */
+/* ---------- Bento: los tres proyectos en una pantalla ---------- */
 .bento {
     max-width: 1180px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: 118px;
+    grid-template-rows: repeat(2, minmax(260px, 33vh));
     gap: 16px;
 }
 
-.bento-tile {
+.bento-card {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.06);
-    background: linear-gradient(145deg, rgba(25, 25, 30, 0.8) 0%, rgba(15, 15, 20, 0.9) 100%);
-}
-
-.bento-vis {
-    cursor: pointer;
     background:
         radial-gradient(120% 90% at 85% 110%, rgba(var(--t2), 0.55), transparent 60%),
         radial-gradient(90% 80% at 10% -10%, rgba(var(--t), 0.55), transparent 60%),
         #0c0c12;
+    isolation: isolate;
 }
 
 /* La cuadrícula del sitio dentro de cada escenario */
-.bento-vis::before {
+.bento-card::before {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: -1;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
@@ -913,6 +910,7 @@ h1, h2, h3, h4 {
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
+    z-index: -1;
 }
 
 .bento-orb {
@@ -925,10 +923,21 @@ h1, h2, h3, h4 {
     box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* Escena de 780×520 que se escala al ancho del bloque */
-.bento-vis > .fit {
+/* Escena de 780×520 escalada al ancho de la tarjeta */
+.bento-media {
     position: absolute;
-    inset: 0 auto auto 0;
+    inset: 0;
+    cursor: pointer;
+}
+
+.bento-media > .fit {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.bento-card:not(.is-big) .bento-media > .fit {
+    top: -6%;
 }
 
 .bento-scene {
@@ -967,34 +976,50 @@ h1, h2, h3, h4 {
     transform-origin: top left;
 }
 
-/* Respuesta al pasar el mouse: las pantallas se enderezan un poco */
 @media (hover: hover) {
-    .bento-vis:hover .bento-fan {
+    .bento-card:hover .bento-fan {
         transform: rotateX(16deg) rotateY(-16deg) rotateZ(5deg) translateY(-6px);
     }
 
-    .bento-vis:hover .bento-phone {
+    .bento-card:hover .bento-phone {
         transform: rotate(-5deg) translateY(-8px);
     }
 }
 
-.bento-info {
-    padding: 26px 26px 24px;
-    display: flex;
-    flex-direction: column;
+/* Texto sobre la escena, con un degradado para que se lea */
+.bento-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 60px 24px 20px;
+    background: linear-gradient(to top, rgba(8, 8, 12, 0.96) 45%, rgba(8, 8, 12, 0.75) 70%, transparent);
+    pointer-events: none;
 }
 
-.bento-info h3 {
+.bento-cap > * {
+    pointer-events: auto;
+}
+
+.bento-cap h3 {
     font-family: var(--font-heading);
-    font-size: 1.7rem;
+    font-size: 1.35rem;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+.bento-card.is-big .bento-cap {
+    padding: 80px 30px 26px;
+}
+
+.bento-card.is-big .bento-cap h3 {
+    font-size: 1.9rem;
 }
 
 .pj-where {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .pj-where a {
@@ -1009,6 +1034,15 @@ h1, h2, h3, h4 {
     color: var(--text-secondary);
     line-height: 1.6;
     font-size: 0.95rem;
+}
+
+/* En las tarjetas pequeñas la descripción queda para el detalle */
+.bento-card:not(.is-big) .pj-desc {
+    display: none;
+}
+
+.bento-card.is-big .pj-desc {
+    max-width: 52ch;
 }
 
 .pj-feats {
@@ -1039,31 +1073,36 @@ h1, h2, h3, h4 {
 }
 
 .pj-actions .btn {
-    padding: 9px 16px;
-    font-size: 0.88rem;
+    padding: 8px 16px;
+    font-size: 0.86rem;
+}
+
+.bento-card:not(.is-big) .pj-actions {
+    margin-top: 4px;
 }
 
 @media (max-width: 960px) {
     .bento {
         grid-template-columns: 1fr;
-        grid-auto-rows: auto;
+        grid-template-rows: none;
+        grid-auto-rows: 340px;
     }
 
-    .bento-tile {
+    .bento-card {
         grid-column: auto !important;
         grid-row: auto !important;
     }
 
-    .bento-vis {
-        aspect-ratio: 3 / 2;
+    .bento-card.is-big .bento-cap {
+        padding: 60px 22px 20px;
     }
 
-    .bento-info {
-        margin-bottom: 18px;
+    .bento-card.is-big .bento-cap h3 {
+        font-size: 1.4rem;
     }
 
-    .pj-stack {
-        margin-top: 16px;
+    .bento-card .pj-desc {
+        display: none;
     }
 }
 

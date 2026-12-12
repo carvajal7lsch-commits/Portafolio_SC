@@ -1106,6 +1106,37 @@ h1, h2, h3, h4 {
     }
 }
 
+/* ---------- Pantallas que se alternan (dos capturas de la misma vista) ----------
+   .rot-b va encima de la primera captura y aparece/desaparece cada ~5 s.
+   Solo anima opacidad; se pausa fuera de pantalla y con movimiento reducido. */
+.rot-b {
+    opacity: 0;
+    animation: rot-swap 10s ease-in-out infinite;
+}
+
+.device-macbook-pro .device-frame > .device-screen.rot-b {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+}
+
+@keyframes rot-swap {
+    0%, 42% { opacity: 0; }
+    50%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.bento-card.is-offscreen .rot-b,
+.pd-view:not(.is-active) .rot-b {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rot-b {
+        animation: none;
+    }
+}
+
 /* ---------- Detalle del proyecto (scroll fijo) ---------- */
 body.pd-open {
     overflow: hidden;

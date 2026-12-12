@@ -842,201 +842,491 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================
-   PROYECTOS
+   PROYECTOS — bento + detalle con scroll fijo
+   Marcos de dispositivos: css/vendor/devices-lite.css (devices.css, MIT)
 ========================================= */
 
-.projects-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-}
-
-@media (min-width: 900px) {
-    .projects-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-.project-card {
-    background-color: var(--surface-color);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transition: transform var(--transition-fast);
-    display: flex;
-    flex-direction: column;
-}
-
-
-
-.project-card:hover {
-    transform: translateY(-10px);
-}
-
-.mockup-showcase {
+/* Escalado de piezas de tamaño fijo (marcos, escenas) — ver fitAll() en main.js */
+.fit {
     position: relative;
-    width: 100%;
-    height: 200px;
-    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    padding-top: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex: none;
 }
 
-@media (min-width: 900px) {
-    .mockup-showcase {
-        height: 200px;
-    }
-}
-
-.mockup-device {
+.fit > * {
     position: absolute;
-    background: #0f172a;
-    border-radius: 12px;
-    border: 3px solid #334155;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    transform: scale(var(--fit, 1));
 }
 
-.device-screen {
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #111827;
-}
-
-.device-screen img {
-    width: 100%;
-    height: 100%;
+.device .device-screen {
     object-fit: cover;
-    object-position: top center;
-    transition: transform 5s ease;
-    cursor: zoom-in;
+    object-position: left top;
 }
 
-.project-card:hover .device-screen img {
-    transform: translateY(-10%); /* Efecto sutil de scroll en la imagen */
+.device-iphone-14-pro .device-screen {
+    object-position: center top;
 }
 
-/* Laptop (Center) */
-.mockup-laptop {
-    width: 260px;
-    height: 160px;
-    z-index: 2;
-    bottom: 40px;
-    border-width: 4px;
-    border-bottom-width: 12px;
-    border-radius: 8px 8px 4px 4px;
+/* ---------- Bento ---------- */
+.bento {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 118px;
+    gap: 16px;
 }
 
-/* Tablet (Left) */
-.mockup-tablet {
-    width: 130px;
-    height: 170px;
-    left: 2%;
-    bottom: 30px;
-    z-index: 1;
-    transform: rotate(-5deg);
+.bento-tile {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(145deg, rgba(25, 25, 30, 0.8) 0%, rgba(15, 15, 20, 0.9) 100%);
 }
 
-/* Phone (Right) */
-.mockup-phone {
-    width: 80px;
-    height: 150px;
-    right: 4%;
-    bottom: 20px;
-    z-index: 3;
-    transform: rotate(8deg);
-    border-radius: 16px;
-    border-width: 4px;
+.bento-vis {
+    cursor: pointer;
+    background:
+        radial-gradient(120% 90% at 85% 110%, rgba(var(--t2), 0.55), transparent 60%),
+        radial-gradient(90% 80% at 10% -10%, rgba(var(--t), 0.55), transparent 60%),
+        #0c0c12;
 }
-.mockup-phone .device-screen {
+
+/* La cuadrícula del sitio dentro de cada escenario */
+.bento-vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* Formas 3D con el color de cada app */
+.bento-shape {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bento-orb {
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(var(--t2), 0.85) 35%, rgba(var(--t), 0.9) 70%, rgba(0, 0, 0, 0.6));
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.bento-ring {
+    border: 14px solid rgba(var(--t2), 0.55);
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Escena de 780×520 que se escala al ancho del bloque */
+.bento-vis > .fit {
+    position: absolute;
+    inset: 0 auto auto 0;
+}
+
+.bento-scene {
+    width: 780px;
+    height: 520px;
+    perspective: 1800px;
+}
+
+.bento-fan {
+    position: absolute;
+    transform-style: preserve-3d;
+    transform: rotateX(22deg) rotateY(-24deg) rotateZ(8deg);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bento-fan img {
+    position: absolute;
+    max-width: none;
     border-radius: 12px;
+    object-fit: cover;
+    object-position: left top;
+    box-shadow: -30px 40px 60px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Escalar en pantallas grandes */
-@media (min-width: 900px) {
-    .mockup-laptop {
-        width: 250px;
-        height: 156px;
-        bottom: 25px;
-        border-bottom-width: 10px;
+.bento-phone {
+    position: absolute;
+    width: 163px;
+    height: 330px;
+    transform: rotate(-8deg);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bento-phone .device {
+    transform: scale(0.38);
+    transform-origin: top left;
+}
+
+/* Respuesta al pasar el mouse: las pantallas se enderezan un poco */
+@media (hover: hover) {
+    .bento-vis:hover .bento-fan {
+        transform: rotateX(16deg) rotateY(-16deg) rotateZ(5deg) translateY(-6px);
     }
-    .mockup-tablet {
-        width: 110px;
-        height: 145px;
-        left: 2%;
-        bottom: 15px;
-    }
-    .mockup-phone {
-        width: 65px;
-        height: 130px;
-        right: 4%;
-        bottom: 10px;
+
+    .bento-vis:hover .bento-phone {
+        transform: rotate(-5deg) translateY(-8px);
     }
 }
 
-/* Hover Effects 3D */
-.project-card:hover .mockup-laptop {
-    transform: scale(1.05) translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 20px rgba(59, 130, 246, 0.2);
-}
-.project-card:hover .mockup-tablet {
-    transform: scale(1.05) translate(-10px, -5px) rotate(-8deg);
-}
-.project-card:hover .mockup-phone {
-    transform: scale(1.05) translate(10px, -10px) rotate(12deg);
-}
-
-.project-info {
-    padding: 20px;
+.bento-info {
+    padding: 26px 26px 24px;
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
 }
 
-.project-info h3 {
-    margin-bottom: 8px;
-    font-size: 1.4rem;
+.bento-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 4px;
 }
 
-.project-info p {
+.pj-where {
+    font-size: 0.88rem;
     color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.pj-where a {
+    color: var(--accent-color);
+}
+
+.pj-where a:hover {
+    text-decoration: underline;
+}
+
+.pj-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
     font-size: 0.95rem;
-    margin-bottom: 15px;
 }
 
-@media (min-width: 900px) {
-    .project-info {
-        padding: 25px;
-    }
-    .project-info h3 {
-        font-size: 1.8rem;
-        margin-bottom: 10px;
-    }
-    .project-info p {
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-bottom: 15px;
-    }
+.pj-feats {
+    list-style: none;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.project-tags {
+.pj-feats li {
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.pj-stack {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.pj-actions {
+    margin-top: 14px;
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.project-tags span {
-    font-size: 0.8rem;
-    padding: 4px 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 4px;
+.pj-actions .btn {
+    padding: 9px 16px;
+    font-size: 0.88rem;
+}
+
+@media (max-width: 960px) {
+    .bento {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+
+    .bento-tile {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .bento-vis {
+        aspect-ratio: 3 / 2;
+    }
+
+    .bento-info {
+        margin-bottom: 18px;
+    }
+
+    .pj-stack {
+        margin-top: 16px;
+    }
+}
+
+/* ---------- Detalle del proyecto (scroll fijo) ---------- */
+body.pd-open {
+    overflow: hidden;
+}
+
+.pd {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background-color: var(--bg-color);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.pd[hidden] {
+    display: none;
+}
+
+.pd.is-visible {
+    opacity: 1;
+}
+
+.pd-bar {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(5, 5, 5, 0.85);
+}
+
+.pd-bar h2 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.pd-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 7px 14px;
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pd-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pd-close:hover,
+.pd-close:focus-visible {
+    color: var(--text-primary);
+    border-color: var(--accent-color);
+}
+
+.pd-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.pd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 60px;
+    padding: 0 60px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.pd-intro {
+    padding: 64px 0 40px;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pd-intro .pj-desc {
+    font-size: 1.05rem;
+    max-width: 46ch;
+}
+
+.pd-intro .pj-stack {
+    margin-top: 16px;
+}
+
+.pd-hint {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.pd-step {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0.28;
+    transition: opacity 0.4s ease;
+}
+
+.pd-step:last-child {
+    min-height: calc(100vh - 70px);
+}
+
+.pd-step.is-active {
+    opacity: 1;
+}
+
+.pd-num {
     color: var(--accent-color);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pd-step h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 8px 0 14px;
+}
+
+.pd-step p:not(.pd-num) {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 44ch;
+}
+
+.pd-stage {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pd-stage::after {
+    content: '';
+    position: absolute;
+    inset: 12% 6%;
+    z-index: -1;
+    border-radius: 40px;
+    filter: blur(40px);
+    background:
+        radial-gradient(60% 60% at 70% 80%, rgba(var(--t2), 0.35), transparent 70%),
+        radial-gradient(60% 60% at 20% 20%, rgba(var(--t), 0.35), transparent 70%);
+}
+
+.pd-view {
+    position: absolute;
+    inset: 40px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+}
+
+.pd-view.is-active {
+    opacity: 1;
+    transform: none;
+}
+
+.pd-progress {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+}
+
+.pd-progress span {
+    width: 3px;
+    height: 26px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: background-color 0.3s ease;
+}
+
+.pd-progress span.is-active {
+    background: var(--accent-color);
+}
+
+@media (max-width: 960px) {
+    .pd-bar {
+        padding: 14px 20px;
+    }
+
+    .pd-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 20px;
+    }
+
+    /* En celular el dispositivo queda arriba, fijo, y los pasos pasan por debajo */
+    .pd-stage {
+        order: -1;
+        top: 0;
+        height: 42vh;
+        z-index: 2;
+        background: linear-gradient(to bottom, var(--bg-color) 85%, transparent);
+    }
+
+    .pd-view {
+        inset: 14px 0;
+    }
+
+    .pd-progress {
+        left: auto;
+        right: 0;
+    }
+
+    .pd-intro {
+        min-height: 0;
+        padding: 24px 0 32px;
+    }
+
+    .pd-step {
+        min-height: 55vh;
+    }
+
+    .pd-step:last-child {
+        min-height: 70vh;
+    }
+
+    .pd-step h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bento-fan,
+    .bento-phone,
+    .pd,
+    .pd-view,
+    .pd-step {
+        transition: none;
+    }
 }
 
 /* =========================================
@@ -1713,69 +2003,6 @@ h1, h2, h3, h4 {
         width: auto;
         flex: 0 1 auto;
     }
-}
-
-/* =========================================
-   LIGHTBOX MODAL
-========================================= */
-.lightbox-modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(5, 5, 5, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    overflow: hidden;
-    align-items: center;
-    justify-content: center;
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.lightbox-modal.active {
-    display: flex;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-    color: #f1f1f1;
-    font-size: 40px;
-    font-weight: bold;
-    transition: 0.3s;
-    cursor: pointer;
-    z-index: 10000;
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus {
-    color: var(--accent-color);
-    text-decoration: none;
-    cursor: pointer;
-    transform: scale(1.1);
-}
-
-.lightbox-content {
-    max-width: 90%;
-    max-height: 90%;
-    border-radius: 8px;
-    box-shadow: 0 0 40px rgba(0,0,0,0.8);
-    object-fit: contain;
-    animation: zoomIn 0.3s ease;
-}
-
-@keyframes zoomIn {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
 }
 
 /* =========================================

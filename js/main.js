@@ -92,28 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Project Filters
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const filterValue = btn.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                    card.style.display = 'block';
-                    card.style.animation = 'fadeIn 0.5s ease forwards';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    });
-
     // 5. Scroll Animations (Intersection Observer)
     const observerOptions = {
         root: null,
@@ -138,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animatedElements = document.querySelectorAll('.about-card, .skill-category, .project-card, .section-title');
+    const animatedElements = document.querySelectorAll('.about-card, .skill-category, .bento-tile, .section-title');
     animatedElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
@@ -146,41 +124,101 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
-    // 6. Lightbox Modal para Mockups
-    const modal = document.getElementById('lightbox-modal');
-    const modalImg = document.getElementById('lightbox-img');
-    const closeBtn = document.getElementById('lightbox-close');
-    const mockupImages = document.querySelectorAll('.device-screen img');
-
-    if(modal && modalImg && closeBtn) {
-        // Abrir modal al hacer clic en imagen
-        mockupImages.forEach(img => {
-            img.addEventListener('click', function(e) {
-                e.stopPropagation();
-                modal.classList.add('active');
-                modalImg.src = this.src;
-            });
-        });
-
-        // Cerrar al hacer clic en la X
-        closeBtn.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
-
-        // Cerrar al hacer clic en cualquier lugar fuera de la imagen
-        modal.addEventListener('click', (e) => {
-            if(e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
-
-        // Cerrar con tecla Escape
-        document.addEventListener('keydown', (e) => {
-            if(e.key === 'Escape' && modal.classList.contains('active')) {
-                modal.classList.remove('active');
-            }
-        });
+    // 6. Proyectos: escalado de marcos/escenas y detalle con scroll fijo
+    // .fit[data-w][data-h] envuelve una pieza de tamaño fijo (marco de devices.css o escena del bento)
+    // y la escala al espacio de su contenedor. data-mode="width" = llenar el ancho; si no, cabe entera.
+    const fitOne = (el) => {
+        const box = el.parentElement;
+        const w = +el.dataset.w;
+        const h = +el.dataset.h;
+        if (!box || !w || !h || !box.clientWidth) return;
+        const max = +(el.dataset.max || 10);
+        const s = el.dataset.mode === 'width'
+            ? box.clientWidth / w
+            : Math.min(box.clientWidth / w, box.clientHeight / h, max);
+        el.style.setProperty('--fit', s);
+        el.style.width = (w * s) + 'px';
+        el.style.height = (h * s) + 'px';
+    };
+    const fitAll = (root = document) => root.querySelectorAll('.fit').forEach(fitOne);
+    fitAll();
+    if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver((entries) => entries.forEach((en) => {
+            en.target.querySelectorAll(':scope > .fit, :scope > .pd-view > .fit').forEach(fitOne);
+        }));
+        document.querySelectorAll('.bento-vis, .pd-stage').forEach((el) => ro.observe(el));
+    } else {
+        window.addEventListener('resize', () => fitAll());
     }
+
+    let openDetail = null;
+    let lastFocus = null;
+
+    const closeProject = () => {
+        if (!openDetail) return;
+        const pd = openDetail;
+        openDetail = null;
+        pd.classList.remove('is-visible');
+        document.body.classList.remove('pd-open');
+        setTimeout(() => { pd.hidden = true; }, 300);
+        if (lastFocus) lastFocus.focus();
+    };
+
+    const openProject = (key, trigger) => {
+        const pd = document.getElementById('project-' + key);
+        if (!pd) return;
+        lastFocus = trigger || null;
+        pd.hidden = false;
+        document.body.classList.add('pd-open');
+        pd.querySelector('.pd-scroll').scrollTop = 0;
+        requestAnimationFrame(() => {
+            fitAll(pd);
+            pd.classList.add('is-visible');
+            pd.querySelector('.pd-close').focus();
+        });
+        openDetail = pd;
+    };
+
+    document.querySelectorAll('[data-project-open]').forEach((el) => {
+        el.addEventListener('click', () => openProject(el.dataset.projectOpen, el));
+    });
+    document.querySelectorAll('[data-project-close]').forEach((el) => {
+        el.addEventListener('click', closeProject);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!openDetail) return;
+        if (e.key === 'Escape') {
+            closeProject();
+        } else if (e.key === 'Tab') {
+            // Mantener el foco dentro del detalle
+            const focusables = openDetail.querySelectorAll('a[href], button:not([disabled])');
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
+
+    // Al bajar por los pasos, el dispositivo cambia a la pantalla de ese paso
+    document.querySelectorAll('.pd').forEach((pd) => {
+        const scroller = pd.querySelector('.pd-scroll');
+        const steps = pd.querySelectorAll('.pd-step');
+        const views = pd.querySelectorAll('.pd-view');
+        const marks = pd.querySelectorAll('.pd-progress span');
+        const show = (i) => {
+            steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
+            views.forEach((v, j) => v.classList.toggle('is-active', j === i));
+            marks.forEach((m, j) => m.classList.toggle('is-active', j === i));
+        };
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+                if (en.isIntersecting) show(+en.target.dataset.step);
+            });
+        }, { root: scroller, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        steps.forEach((s) => io.observe(s));
+    });
 
     // 7. Tech Visualizer Tabs Switcher
     const tabBtns = document.querySelectorAll('.tab-btn');

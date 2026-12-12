@@ -24,7 +24,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=3.3">
+    <link rel="stylesheet" href="css/vendor/devices-lite.css">
+    <link rel="stylesheet" href="css/styles.css?v=3.4">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <!-- Import Map for Three.js ES Modules -->
@@ -335,185 +336,55 @@
         <section id="projects" class="projects-section section-padding">
             <div class="container">
                 <h2 class="section-title" data-i18n="projects_title">Mis <span class="highlight">Proyectos</span></h2>
-
-
-                <!-- Gallery -->
-                <div class="projects-grid main-projects-grid" id="main-projects-grid">
-                    <!-- Project 1 -->
-                    <div class="project-card" data-category="fullstack">
-                        <div class="mockup-showcase">
-                            <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/lyd-laptop.png"
-                                        onerror="this.onerror=null; this.src='img/proyectos/placeholder.svg'"
-                                        alt="LYD Laptop View"></div>
-                            </div>
-                            <div class="mockup-device mockup-tablet">
-                                <div class="device-screen"><img src="img/proyectos/lyd-tablet.png"
-                                        onerror="this.onerror=null; this.src='img/proyectos/placeholder.svg'"
-                                        alt="LYD Tablet View"></div>
-                            </div>
-                            <div class="mockup-device mockup-phone">
-                                <div class="device-screen"><img src="img/proyectos/lyd-phone.png"
-                                        onerror="this.onerror=null; this.src='img/proyectos/placeholder.svg'"
-                                        alt="LYD Mobile View"></div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 data-i18n="project1_title">Pedidos LYD</h3>
-                            <p data-i18n="project1_desc">Sistema de pedidos actualmente en producción. Encargado del
-                                análisis, diseño y solución
-                                de problemas.</p>
-                            <div class="project-links" style="margin-top: auto;">
-                                <a href="https://lyd.secarvajal.com" target="_blank" class="btn btn-primary"
-                                    style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                    <span data-i18n="btn_view_project">Ver Proyecto</span>
-                                </a>
-                            </div>
-                        </div>
+                <div class="bento">
+                    <div class="bento-tile bento-vis" style="--t:79, 70, 229;--t2:37, 99, 235;grid-column:1 / 9;grid-row:1 / 5"
+                        data-project-open="lyd" role="button" tabindex="-1" aria-hidden="true">
+                        <span class="bento-shape bento-ring" style="width:180px;height:180px;right:-50px;top:-60px"></span><span class="bento-shape bento-orb" style="width:70px;height:70px;left:40px;bottom:40px"></span>
+                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
+                            <div class="bento-fan" style="left:120px;top:70px"><img src="img/proyectos/lyd-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:290px;transform:translateZ(0px)"><img src="img/proyectos/lyd-tablet.png" alt="" loading="lazy" style="left:330px;top:150px;width:300px;height:230px;transform:translateZ(40px)"></div>
+                            <div class="bento-phone" style="left:560px;top:120px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+                        </div></div>
                     </div>
-                    <!-- Project 2 -->
-                    <div class="project-card" data-category="fullstack">
-                        <div class="mockup-showcase">
-                            <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/zooki-laptop.png"
-                                        alt="Zooki Laptop View"></div>
-                            </div>
-                            <div class="mockup-device mockup-tablet">
-                                <div class="device-screen"><img src="img/proyectos/zooki-tablet.png"
-                                        alt="Zooki Tablet View"></div>
-                            </div>
-                            <div class="mockup-device mockup-phone">
-                                <div class="device-screen"><img src="img/proyectos/zooki-phone.png"
-                                        alt="Zooki Mobile View"></div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 data-i18n="project2_title">Zooki</h3>
-                            <p data-i18n="project2_desc">Proyecto integral de desarrollo de software donde actúo como
-                                desarrollador, analista y
-                                diseñador.</p>
-                            <div class="project-links" style="margin-top: auto;">
-                                <a href="https://zooki.secarvajal.com" target="_blank" class="btn btn-primary"
-                                    style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                    <span data-i18n="btn_view_project">Ver Proyecto</span>
-                                </a>
-                            </div>
-                        </div>
+                    <article class="bento-tile bento-info" style="grid-column:9 / 13;grid-row:1 / 5">
+                        <h3>Pedidos LYD</h3>
+                        <p class="pj-where"><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer">lyd.secarvajal.com</a>, <span data-i18n="pj_lyd_note">en producción</span></p>
+                        <p class="pj-desc" data-i18n="pj_lyd_desc">Los vendedores toman pedidos desde el celular en su ruta y la empresa controla clientes, inventario y facturas desde un panel web.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_lyd_f1">Pedidos desde el celular, en ruta</li><li data-i18n="pj_lyd_f2">Inventario del camión y cierre de jornada</li><li data-i18n="pj_lyd_f3">Panel web con clientes y vendedores</li></ul>
+                        <p class="pj-stack">PHP · MySQL · JavaScript · Docker</p>
+                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="lyd" data-i18n="pj_open">Ver proyecto</button><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_lyd_primary">Abrir la app</a></div>
+                    </article>
+                    <div class="bento-tile bento-vis" style="--t:37, 99, 235;--t2:14, 165, 233;grid-column:5 / 13;grid-row:5 / 9"
+                        data-project-open="zooki" role="button" tabindex="-1" aria-hidden="true">
+                        <span class="bento-shape bento-orb" style="width:120px;height:120px;left:-30px;top:-30px"></span><span class="bento-shape bento-ring" style="width:110px;height:110px;right:40px;bottom:-40px;border-width:10px"></span>
+                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
+                            <div class="bento-fan" style="left:90px;top:60px"><img src="img/proyectos/zooki-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:560px;height:280px;transform:translateZ(0px)"><img src="img/proyectos/zooki-tablet.png" alt="" loading="lazy" style="left:300px;top:170px;width:320px;height:160px;transform:translateZ(40px)"></div>
+                            <div class="bento-phone" style="left:600px;top:110px"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-phone.png" alt="" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div>
+                        </div></div>
                     </div>
-                    <!-- Project 3 -->
-                    <div class="project-card" data-category="fullstack">
-                        <div class="mockup-showcase">
-                            <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/encuestas-laptop.png"
-                                        alt="Encuestas Offline Laptop View"></div>
-                            </div>
-                            <div class="mockup-device mockup-tablet">
-                                <div class="device-screen"><img src="img/proyectos/encuestas-tablet.png"
-                                        alt="Encuestas Offline Tablet View"></div>
-                            </div>
-                            <div class="mockup-device mockup-phone">
-                                <div class="device-screen"><img src="img/proyectos/encuestas-phone.png"
-                                        alt="Encuestas Offline Mobile View"></div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 data-i18n="project3_title">Encuestas Offline</h3>
-                            <p data-i18n="project3_desc">Sistema de encuestas offline diseñado para la recolección de
-                                datos en campo sin necesidad de conexión activa a internet.</p>
-                            <div class="project-links" style="margin-top: auto;">
-                                <a href="https://github.com/carvajal7lsch-commits/encuestas" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
-                                    style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                                    </svg>
-                                    <span data-i18n="btn_view_code">Ver código</span>
-                                </a>
-                            </div>
-                        </div>
+                    <article class="bento-tile bento-info" style="grid-column:1 / 5;grid-row:5 / 9">
+                        <h3>Zooki</h3>
+                        <p class="pj-where"><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer">zooki.secarvajal.com</a>, <span data-i18n="pj_zooki_note">en línea</span></p>
+                        <p class="pj-desc" data-i18n="pj_zooki_desc">Gestión para clínicas veterinarias: los dueños agendan citas para sus mascotas y la clínica lleva pacientes, agenda y alertas.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_zooki_f1">Citas por mascota desde el celular</li><li data-i18n="pj_zooki_f2">Panel de la clínica con tendencias de citas</li><li data-i18n="pj_zooki_f3">Agenda del día y centro de alertas</li></ul>
+                        <p class="pj-stack">PHP (MVC) · MySQL · JavaScript</p>
+                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="zooki" data-i18n="pj_open">Ver proyecto</button><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_zooki_primary">Abrir la app</a></div>
+                    </article>
+                    <div class="bento-tile bento-vis" style="--t:8, 145, 178;--t2:34, 211, 238;grid-column:1 / 9;grid-row:9 / 13"
+                        data-project-open="ocr" role="button" tabindex="-1" aria-hidden="true">
+                        <span class="bento-shape bento-ring" style="width:220px;height:220px;left:-80px;bottom:-90px"></span><span class="bento-shape bento-orb" style="width:60px;height:60px;right:60px;top:40px"></span>
+                        <div class="fit" data-w="780" data-h="520" data-mode="width"><div class="fit-inner bento-scene">
+                            <div class="bento-fan" style="left:150px;top:60px"><img src="img/proyectos/ocr-laptop.png" alt="" loading="lazy" style="left:0px;top:0px;width:600px;height:312px;transform:translateZ(0px)"></div>
+                            
+                        </div></div>
                     </div>
-                    <!-- Project 4 -->
-                    <div class="project-card" data-category="fullstack">
-                        <div class="mockup-showcase">
-                            <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/ocr-laptop.png"
-                                        onerror="this.onerror=null; this.src='img/proyectos/placeholder.svg'"
-                                        alt="OCR Reader Laptop View"></div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 data-i18n="project4_title">Auditoría de Cédulas — OCR vs Excel</h3>
-                            <p data-i18n="project4_desc">Sistema de escritorio que audita y concilia documentos de
-                                identidad escaneados contra archivos Excel utilizando OCR.</p>
-                            <div class="project-tags" style="margin-bottom: 15px;">
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>OCR</span>
-                                <span>RapidOCR</span>
-                                <span>SQLite</span>
-                                <span>PyInstaller</span>
-                            </div>
-                            <div class="project-links"
-                                style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap;">
-                                <a href="https://github.com/carvajal7lsch-commits/ocr_cruce" target="_blank"
-                                    class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                    </svg>
-                                    <span data-i18n="btn_view_project">Ver Proyecto</span>
-                                </a>
-                                <a href="https://github.com/carvajal7lsch-commits/ocr_cruce/releases/download/v1.1.1/AuditoriaCedulas-Windows.zip"
-                                    target="_blank" class="btn btn-secondary"
-                                    style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                    </svg>
-                                    <span data-i18n="btn_download_zip">Descargar ZIP</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 5 -->
-                    <div class="project-card" data-category="fullstack">
-                        <div class="mockup-showcase">
-                            <div class="mockup-device mockup-laptop">
-                                <div class="device-screen"><img src="img/proyectos/sena-laptop.png"
-                                        onerror="this.onerror=null; this.src='img/proyectos/placeholder.svg'"
-                                        alt="Juicios Evaluativos SENA Laptop View"></div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <h3 data-i18n="project5_title">Juicios Evaluativos SENA</h3>
-                            <p data-i18n="project5_desc">Plataforma de gestión académica para el registro y consulta de
-                                juicios evaluativos de aprendices en el SENA.</p>
-                            <div class="project-links" style="margin-top: auto;">
-                                <a href="https://github.com/carvajal7lsch-commits/juicios-evaluativos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
-                                    style="padding: 8px 16px; font-size: 0.9rem;">
-                                    <svg style="width:16px; height:16px; display:inline-block; vertical-align:text-bottom; margin-right:5px;"
-                                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                                    </svg>
-                                    <span data-i18n="btn_view_code">Ver código</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    <article class="bento-tile bento-info" style="grid-column:9 / 13;grid-row:9 / 13">
+                        <h3>Auditoría de Cédulas</h3>
+                        <p class="pj-where" data-i18n="pj_ocr_note">Aplicación para Windows, descargable</p>
+                        <p class="pj-desc" data-i18n="pj_ocr_desc">Extrae con OCR los datos de cédulas escaneadas en PDF y los concilia contra el Excel de inscripciones, marcando lo que no coincide.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_ocr_f1">Lectura de cédulas con OCR</li><li data-i18n="pj_ocr_f2">Conciliación contra el Excel</li><li data-i18n="pj_ocr_f3">Informe de diferencias e historial</li></ul>
+                        <p class="pj-stack">Python · OCR</p>
+                        <div class="pj-actions"><button type="button" class="btn btn-primary" data-project-open="ocr" data-i18n="pj_open">Ver proyecto</button><a href="https://github.com/carvajal7lsch-commits/ocr_cruce/releases/download/v1.1.1/AuditoriaCedulas-Windows.zip" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="pj_ocr_primary">Descargar para Windows</a></div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -650,13 +521,133 @@
             </footer>
 
             <!-- Lightbox Modal -->
-            <div id="lightbox-modal" class="lightbox-modal">
-                <span class="lightbox-close" id="lightbox-close">&times;</span>
-                <img class="lightbox-content" id="lightbox-img" alt="Vista Ampliada">
-            </div>
 
-            <script src="js/translations.js?v=3.1"></script>
-            <script src="js/main.js?v=3.0"></script>
+        <div class="pd" id="project-lyd" role="dialog" aria-modal="true" aria-labelledby="pd-title-lyd" hidden
+            style="--t:79, 70, 229;--t2:37, 99, 235">
+            <div class="pd-bar">
+                <h2 id="pd-title-lyd">Pedidos LYD</h2>
+                <button type="button" class="pd-close" data-project-close><span data-i18n="pj_close">Cerrar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="pd-scroll">
+                <div class="pd-grid">
+                    <div class="pd-steps">
+                    <section class="pd-intro">
+                        <p class="pj-where"><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer">lyd.secarvajal.com</a>, <span data-i18n="pj_lyd_note">en producción</span></p>
+                        <p class="pj-desc" data-i18n="pj_lyd_desc">Los vendedores toman pedidos desde el celular en su ruta y la empresa controla clientes, inventario y facturas desde un panel web.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_lyd_f1">Pedidos desde el celular, en ruta</li><li data-i18n="pj_lyd_f2">Inventario del camión y cierre de jornada</li><li data-i18n="pj_lyd_f3">Panel web con clientes y vendedores</li></ul>
+                        <p class="pj-stack">PHP · MySQL · JavaScript · Docker</p>
+                        <div class="pj-actions"><a href="https://lyd.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pj_lyd_primary">Abrir la app</a></div>
+                        <p class="pd-hint" data-i18n="pj_hint">Desliza para recorrer el proyecto</p>
+                    </section>
+                    <section class="pd-step" data-step="0">
+                        <p class="pd-num">01</p>
+                        <h3 data-i18n="pj_lyd_s1t">El vendedor sale a ruta</h3>
+                        <p data-i18n="pj_lyd_s1d">Desde el celular abre su jornada, ve las ventas del día y entra a tomar pedidos a cada cliente.</p>
+                    </section>
+                    <section class="pd-step" data-step="1">
+                        <p class="pd-num">02</p>
+                        <h3 data-i18n="pj_lyd_s2t">La empresa lo ve todo</h3>
+                        <p data-i18n="pj_lyd_s2d">En el panel web la administración controla clientes, productos y categorías, y ve en el mapa la ubicación de los vendedores.</p>
+                    </section>
+                    <section class="pd-step" data-step="2">
+                        <p class="pd-num">03</p>
+                        <h3 data-i18n="pj_lyd_s3t">Cierre de ruta</h3>
+                        <p data-i18n="pj_lyd_s3d">Al terminar el día el vendedor revisa sus facturas y cierra la jornada desde la misma app.</p>
+                    </section>
+                    </div>
+                    <div class="pd-stage" aria-hidden="true">
+                        <div class="pd-progress"><span class="is-active"></span><span class=""></span><span class=""></span></div>
+                        <div class="pd-view is-active" data-view="0"><div class="fit" data-w="428" data-h="868" data-max="0.82"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-phone.png" alt="Pedidos LYD" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="1"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-laptop.png" alt="Pedidos LYD" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="2"><div class="fit" data-w="428" data-h="868" data-max="0.82"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/lyd-phone.png" alt="Pedidos LYD" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pd" id="project-zooki" role="dialog" aria-modal="true" aria-labelledby="pd-title-zooki" hidden
+            style="--t:37, 99, 235;--t2:14, 165, 233">
+            <div class="pd-bar">
+                <h2 id="pd-title-zooki">Zooki</h2>
+                <button type="button" class="pd-close" data-project-close><span data-i18n="pj_close">Cerrar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="pd-scroll">
+                <div class="pd-grid">
+                    <div class="pd-steps">
+                    <section class="pd-intro">
+                        <p class="pj-where"><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer">zooki.secarvajal.com</a>, <span data-i18n="pj_zooki_note">en línea</span></p>
+                        <p class="pj-desc" data-i18n="pj_zooki_desc">Gestión para clínicas veterinarias: los dueños agendan citas para sus mascotas y la clínica lleva pacientes, agenda y alertas.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_zooki_f1">Citas por mascota desde el celular</li><li data-i18n="pj_zooki_f2">Panel de la clínica con tendencias de citas</li><li data-i18n="pj_zooki_f3">Agenda del día y centro de alertas</li></ul>
+                        <p class="pj-stack">PHP (MVC) · MySQL · JavaScript</p>
+                        <div class="pj-actions"><a href="https://zooki.secarvajal.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pj_zooki_primary">Abrir la app</a><a href="https://github.com/carvajal7lsch-commits/Zooki" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="btn_view_code">Ver código</a></div>
+                        <p class="pd-hint" data-i18n="pj_hint">Desliza para recorrer el proyecto</p>
+                    </section>
+                    <section class="pd-step" data-step="0">
+                        <p class="pd-num">01</p>
+                        <h3 data-i18n="pj_zooki_s1t">El dueño agenda</h3>
+                        <p data-i18n="pj_zooki_s1d">Desde el celular registra a sus mascotas, agenda citas y consulta los servicios de la clínica.</p>
+                    </section>
+                    <section class="pd-step" data-step="1">
+                        <p class="pd-num">02</p>
+                        <h3 data-i18n="pj_zooki_s2t">La clínica organiza su día</h3>
+                        <p data-i18n="pj_zooki_s2d">El panel muestra la tendencia de citas, la demografía de pacientes, la agenda de hoy y las alertas.</p>
+                    </section>
+                    <section class="pd-step" data-step="2">
+                        <p class="pd-num">03</p>
+                        <h3 data-i18n="pj_zooki_s3t">Cada quien con su acceso</h3>
+                        <p data-i18n="pj_zooki_s3d">Dueños y personal de la clínica entran con su propia cuenta y ven solo lo que les corresponde.</p>
+                    </section>
+                    </div>
+                    <div class="pd-stage" aria-hidden="true">
+                        <div class="pd-progress"><span class="is-active"></span><span class=""></span><span class=""></span></div>
+                        <div class="pd-view is-active" data-view="0"><div class="fit" data-w="428" data-h="868" data-max="0.82"><div class="device device-iphone-14-pro device-black"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-phone.png" alt="Zooki" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="1"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-laptop.png" alt="Zooki" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="2"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/zooki-tablet.png" alt="Zooki" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pd" id="project-ocr" role="dialog" aria-modal="true" aria-labelledby="pd-title-ocr" hidden
+            style="--t:8, 145, 178;--t2:34, 211, 238">
+            <div class="pd-bar">
+                <h2 id="pd-title-ocr">Auditoría de Cédulas</h2>
+                <button type="button" class="pd-close" data-project-close><span data-i18n="pj_close">Cerrar</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="pd-scroll">
+                <div class="pd-grid">
+                    <div class="pd-steps">
+                    <section class="pd-intro">
+                        <p class="pj-where" data-i18n="pj_ocr_note">Aplicación para Windows, descargable</p>
+                        <p class="pj-desc" data-i18n="pj_ocr_desc">Extrae con OCR los datos de cédulas escaneadas en PDF y los concilia contra el Excel de inscripciones, marcando lo que no coincide.</p>
+                        <ul class="pj-feats"><li data-i18n="pj_ocr_f1">Lectura de cédulas con OCR</li><li data-i18n="pj_ocr_f2">Conciliación contra el Excel</li><li data-i18n="pj_ocr_f3">Informe de diferencias e historial</li></ul>
+                        <p class="pj-stack">Python · OCR</p>
+                        <div class="pj-actions"><a href="https://github.com/carvajal7lsch-commits/ocr_cruce/releases/download/v1.1.1/AuditoriaCedulas-Windows.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pj_ocr_primary">Descargar para Windows</a><a href="https://github.com/carvajal7lsch-commits/ocr_cruce" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="btn_view_code">Ver código</a></div>
+                        <p class="pd-hint" data-i18n="pj_hint">Desliza para recorrer el proyecto</p>
+                    </section>
+                    <section class="pd-step" data-step="0">
+                        <p class="pd-num">01</p>
+                        <h3 data-i18n="pj_ocr_s1t">Carga y configuración</h3>
+                        <p data-i18n="pj_ocr_s1d">Se cargan el PDF con las cédulas escaneadas y el Excel de inscripciones que hay que verificar.</p>
+                    </section>
+                    <section class="pd-step" data-step="1">
+                        <p class="pd-num">02</p>
+                        <h3 data-i18n="pj_ocr_s2t">Consola en tiempo real</h3>
+                        <p data-i18n="pj_ocr_s2d">Mientras el OCR lee cada página, la app muestra el documento analizado junto a los datos que va extrayendo.</p>
+                    </section>
+                    <section class="pd-step" data-step="2">
+                        <p class="pd-num">03</p>
+                        <h3 data-i18n="pj_ocr_s3t">Conciliación e informe</h3>
+                        <p data-i18n="pj_ocr_s3d">Al final cruza los datos contra el Excel, marca las diferencias y guarda el resultado en el historial.</p>
+                    </section>
+                    </div>
+                    <div class="pd-stage" aria-hidden="true">
+                        <div class="pd-progress"><span class="is-active"></span><span class=""></span><span class=""></span></div>
+                        <div class="pd-view is-active" data-view="0"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/ocr-laptop.png" alt="Auditoría de Cédulas" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="1"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/ocr-laptop.png" alt="Auditoría de Cédulas" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div><div class="pd-view" data-view="2"><div class="fit" data-w="740" data-h="434" data-max="1.15"><div class="device device-macbook-pro device-spacegray"><div class="device-frame"><img class="device-screen" src="img/proyectos/ocr-laptop.png" alt="Auditoría de Cédulas" loading="lazy"></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <script src="js/translations.js?v=3.2"></script>
+            <script src="js/main.js?v=3.1"></script>
             <script src="js/kinetic-grid.js?v=2"></script>
             <script type="module" src="js/particle-visualizer.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>

@@ -869,6 +869,14 @@ h1, h2, h3, h4 {
     object-position: center top;
 }
 
+/* El MacBook es 16:10 y las capturas suelen ser más anchas: se muestran completas
+   de lado a lado y el espacio que sobra abajo toma el color de fondo de la app */
+.device-macbook-pro .device-screen {
+    object-fit: contain;
+    object-position: center top;
+    background-color: var(--screen-bg, #0d0d12);
+}
+
 /* ---------- Bento: los tres proyectos en una pantalla ---------- */
 .bento {
     max-width: 1180px;

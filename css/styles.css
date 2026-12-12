@@ -865,8 +865,12 @@ h1, h2, h3, h4 {
     object-position: left top;
 }
 
+/* Las capturas de celular no traen barra de estado: se deja una franja arriba
+   con el color de la app para que la Dynamic Island no tape el contenido */
 .device-iphone-14-pro .device-screen {
     object-position: center top;
+    padding-top: 46px;
+    background-color: var(--screen-bg, #ffffff);
 }
 
 /* El MacBook es 16:10 y las capturas suelen ser más anchas: se muestran completas
